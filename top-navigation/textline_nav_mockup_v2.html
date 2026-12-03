@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Textline — Proposed Nav Structure v2</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; }
+
+  /* ── NAV ── */
+  .nav-wrapper { background: #1a1a2e; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+  .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; padding: 0 24px; height: 60px; gap: 2px; }
+
+  .nav-logo { color: #fff; font-weight: 700; font-size: 18px; letter-spacing: -0.5px; margin-right: 16px; white-space: nowrap; }
+  .nav-logo span { color: #3ecf8e; }
+
+  .nav-items { display: flex; align-items: center; gap: 0px; flex: 1; }
+
+  .nav-item { position: relative; }
+
+  .nav-link {
+    display: flex; align-items: center; gap: 5px;
+    color: #c8d0e0; font-size: 13px; font-weight: 500;
+    padding: 8px 10px; border-radius: 6px; cursor: pointer;
+    text-decoration: none; transition: all 0.15s; white-space: nowrap;
+    background: transparent; border: none;
+  }
+  .nav-link:hover, .nav-item:hover > .nav-link { color: #fff; background: rgba(255,255,255,0.08); }
+  .nav-link .caret { font-size: 9px; opacity: 0.6; transition: transform 0.2s; }
+  .nav-item:hover > .nav-link .caret { transform: rotate(180deg); }
+
+  .nav-cta { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .btn-demo { background: #3ecf8e; color: #0f1a2e; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 6px; text-decoration: none; white-space: nowrap; transition: background 0.15s; }
+  .btn-demo:hover { background: #35b87a; }
+  .btn-login { color: #c8d0e0; font-size: 13px; padding: 8px 10px; text-decoration: none; border-radius: 6px; }
+  .btn-login:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+  /* ── DROPDOWNS ── */
+  .dropdown {
+    display: none; position: absolute; top: calc(100% + 4px); left: 0;
+    background: #fff; border-radius: 10px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18); min-width: 220px;
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item:hover > .dropdown { display: block; }
+
+  /* mega menu */
+  .dropdown.mega {
+    display: none; left: 0; padding: 20px 24px;
+    flex-direction: row; gap: 0;
+  }
+  .nav-item:hover > .dropdown.mega { display: flex; }
+
+  .mega-col { flex: 1; min-width: 0; padding: 0 16px; }
+  .mega-col + .mega-col { border-left: 1px solid #f0f2f5; }
+  .mega-col:first-child { padding-left: 0; }
+  .mega-col:last-child { padding-right: 0; }
+
+  .col-heading {
+    font-size: 10px; font-weight: 700; color: #3ecf8e;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 0 0 10px 0; margin-bottom: 4px;
+    border-bottom: 1px solid #f0f2f5;
+  }
+
+  .mega-link {
+    display: block; color: #374151; font-size: 13px;
+    padding: 6px 8px; border-radius: 5px; text-decoration: none;
+    transition: all 0.1s; white-space: nowrap;
+  }
+  .mega-link:hover { background: #f0fdf8; color: #0f9e65; }
+
+  .view-all {
+    display: block; margin-top: 8px; padding: 7px 8px;
+    font-size: 12px; color: #3ecf8e; font-weight: 600;
+    text-decoration: none; border-top: 1px solid #f0f2f5;
+    padding-top: 9px;
+  }
+  .view-all:hover { color: #0f9e65; }
+
+  /* simple dropdown */
+  .drop-link {
+    display: block; color: #374151; font-size: 13.5px;
+    padding: 8px 20px; text-decoration: none; transition: all 0.1s;
+  }
+  .drop-link:hover { background: #f0fdf8; color: #0f9e65; }
+
+  .drop-section-heading {
+    font-size: 10px; font-weight: 700; color: #3ecf8e;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 10px 20px 4px; margin-top: 4px;
+  }
+  .drop-divider { border: none; border-top: 1px solid #f0f2f5; margin: 6px 0; }
+
+  /* PRODUCT: 3 col */
+  .dropdown.product { min-width: 820px; }
+
+  /* SOLUTIONS: 3 col (no industries) */
+  .dropdown.solutions { min-width: 560px; }
+
+  /* INDUSTRIES: 3 col grid */
+  .dropdown.industries { min-width: 680px; }
+  .industries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 8px; }
+
+  /* RESOURCES: 2 col */
+  .dropdown.resources { min-width: 480px; }
+
+  /* ── HERO ── */
+  .hero { max-width: 1280px; margin: 48px auto 0; padding: 48px 24px 32px; text-align: center; }
+  .hero h1 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+  .hero p { color: #6b7280; font-size: 14px; }
+
+  .legend { max-width: 1280px; margin: 20px auto 0; padding: 0 24px 48px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7280; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-green { background: #3ecf8e; }
+  .dot-dark { background: #1a1a2e; }
+</style>
+</head>
+<body>
+
+<div class="nav-wrapper">
+  <nav class="nav-inner">
+    <div class="nav-logo">text<span>line</span></div>
+
+    <div class="nav-items">
+
+      <!-- PRODUCT -->
+      <div class="nav-item">
+        <a class="nav-link" href="#">PRODUCT <span class="caret">▾</span></a>
+        <div class="dropdown mega product">
+
+          <div class="mega-col">
+            <div class="col-heading">Channels</div>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/sms-and-mms">SMS/MMS Messaging</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/two-way-texting">Two-Way Texting</a>
+            <a class="mega-link" href="https://www.textline.com/features/group-messaging">Group Messaging</a>
+            <a class="mega-link" href="https://www.textline.com/features/announcements">Announcements</a>
+            <a class="mega-link" href="https://www.textline.com/features/webchat">Webchat</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/facebook-messenger">Facebook Messenger</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/instagram-business">Instagram</a>
+          </div>
+
+          <div class="mega-col">
+            <div class="col-heading">Core Features</div>
+            <a class="mega-link" href="https://www.textline.com/features/unified-inbox">Universal Inbox</a>
+            <a class="mega-link" href="https://www.textline.com/features/automations">Automations</a>
+            <a class="mega-link" href="https://www.textline.com/features/surveys">Surveys</a>
+            <a class="mega-link" href="https://www.textline.com/features/address-book">Address Book</a>
+            <a class="mega-link" href="https://www.textline.com/features/metrics">Metrics</a>
+            <a class="mega-link" href="https://www.textline.com/features/messaging-conversation-dashboard">Messaging Dashboard</a>
+            <a class="mega-link" href="https://www.textline.com/features/shortcuts">Shortcuts</a>
+            <a class="mega-link" href="https://www.textline.com/features/routes">Routing</a>
+            <a class="mega-link" href="https://www.textline.com/features/tags">Tag Management</a>
+            <a class="mega-link" href="https://www.textline.com/features/whispers">Whispers</a>
+            <a class="mega-link" href="https://www.textline.com/features/conversation-management">Conversation Management</a>
+            <a class="mega-link" href="https://www.textline.com/features/admin-controls">Admin Controls</a>
+            <a class="mega-link" href="https://www.textline.com/features/consent-webform">Consent Webform</a>
+            <a class="mega-link" href="https://www.textline.com/features/team-management">Team Management</a>
+            <a class="mega-link" href="https://www.textline.com/features/mobile-apps">Mobile Apps</a>
+            <a class="mega-link" href="https://www.textline.com/features/api">API</a>
+            <a class="view-all" href="https://www.textline.com/see-all-features">View All Features →</a>
+          </div>
+
+          <div class="mega-col">
+            <div class="col-heading">Partner Integrations</div>
+            <a class="mega-link" href="https://www.textline.com/integrations/twilio">Twilio</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/salesforce">Salesforce</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/zendesk">Zendesk Support</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/zendesk-sell">Zendesk Sell</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/hubspot">HubSpot</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/slack">Slack</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/freshdesk">Freshdesk</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/pipedrive">Pipedrive</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/talkdesk">Talkdesk</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/aircall">Aircall</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/zapier">Zapier</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/help-scout">Help Scout</a>
+            <a class="mega-link" href="https://www.textline.com/integrations/chrome">Chrome Plugin</a>
+            <a class="view-all" href="https://www.textline.com/integrations">View All Integrations →</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SOLUTIONS -->
+      <div class="nav-item">
+        <a class="nav-link" href="#">SOLUTIONS <span class="caret">▾</span></a>
+        <div class="dropdown mega solutions">
+
+          <div class="mega-col">
+            <div class="col-heading">By Team</div>
+            <a class="mega-link" href="https://www.textline.com/support">Support</a>
+            <a class="mega-link" href="https://www.textline.com/sales">Sales</a>
+            <a class="mega-link" href="https://www.textline.com/operations">Operations</a>
+            <a class="mega-link" href="https://www.textline.com/marketing">Marketing</a>
+          </div>
+
+          <div class="mega-col">
+            <div class="col-heading">By Company Size</div>
+            <a class="mega-link" href="https://www.textline.com/industries/text-messaging-small-businesses">Small Business</a>
+            <a class="mega-link" href="https://www.textline.com/industries/text-messaging-midmarket-businesses">Mid-Market</a>
+            <a class="mega-link" href="https://www.textline.com/industries/enterprise">Enterprise</a>
+          </div>
+
+          <div class="mega-col">
+            <div class="col-heading">Platform Solutions</div>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/text-alerts">Text Alerts</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/text-blast">Text Blast</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/text-survey">Text Surveys</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/automated-text-message-service">Automated Texting</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/bulk-sms-platform">Bulk SMS</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/landline-text-message">Landline Text Message</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/mass-texting">Mass Texting</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/scheduled-text">Scheduled Text</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/sms-notifications">SMS Notifications</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/sms-marketing-software">SMS Marketing Software</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/shortcode-messaging">Shortcode Messaging</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/sms-lead-generation">SMS Lead Generation</a>
+            <a class="mega-link" href="https://www.textline.com/platform-solutions/toll-free-texting">Toll Free Texting</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- INDUSTRIES -->
+      <div class="nav-item">
+        <a class="nav-link" href="#">INDUSTRIES <span class="caret">▾</span></a>
+        <div class="dropdown mega industries">
+
+          <div class="mega-col" style="flex: none; width: 100%; padding: 0;">
+            <div class="industries-grid">
+              <a class="mega-link" href="https://www.textline.com/industries/healthcare">Healthcare</a>
+              <a class="mega-link" href="https://www.textline.com/industries/saas">Technology</a>
+              <a class="mega-link" href="https://www.textline.com/industries/dispatch-and-logistics">Logistics</a>
+              <a class="mega-link" href="https://www.textline.com/industries/construction">Construction</a>
+              <a class="mega-link" href="https://www.textline.com/industries/hotels">Hospitality</a>
+              <a class="mega-link" href="https://www.textline.com/industries/insurance">Insurance</a>
+              <a class="mega-link" href="https://www.textline.com/industries/home-services">Home Services</a>
+              <a class="mega-link" href="https://www.textline.com/industries/ecommerce">Ecommerce</a>
+              <a class="mega-link" href="https://www.textline.com/industries/restaurants">Restaurants</a>
+              <a class="mega-link" href="https://www.textline.com/industries/lawyer">Legal</a>
+              <a class="mega-link" href="https://www.textline.com/industries/retail">Retail</a>
+              <a class="mega-link" href="https://www.textline.com/industries/property-management">Property Management</a>
+              <a class="mega-link" href="https://www.textline.com/industries/franchises">Franchises</a>
+              <a class="mega-link" href="https://www.textline.com/industries/information-technology">Information Technology</a>
+              <a class="mega-link" href="https://www.textline.com/industries/banking-and-finance">Financial Services</a>
+              <a class="mega-link" href="https://www.textline.com/industries/higher-education">Education</a>
+              <a class="mega-link" href="https://www.textline.com/industries/salon">Personal Services</a>
+              <a class="mega-link" href="https://www.textline.com/industries/dental">Dental</a>
+              <a class="mega-link" href="https://www.textline.com/industries/real-estate">Real Estate</a>
+              <a class="mega-link" href="https://www.textline.com/industries/schools">Schools</a>
+              <a class="mega-link" href="https://www.textline.com/industries/government">Government</a>
+              <a class="mega-link" href="https://www.textline.com/industries/recruiting">Recruiting</a>
+            </div>
+            <a class="view-all" href="https://www.textline.com/see-all-industries">View All Industries →</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RESOURCES -->
+      <div class="nav-item">
+        <a class="nav-link" href="#">RESOURCES <span class="caret">▾</span></a>
+        <div class="dropdown mega resources">
+
+          <div class="mega-col">
+            <div class="col-heading">App Overview</div>
+            <a class="mega-link" href="https://www.textline.com/how-it-works">How it Works</a>
+            <a class="mega-link" href="https://www.textline.com/security-and-compliance-portal">Security &amp; Compliance</a>
+            <a class="mega-link" href="https://www.textline.com/security/hipaa">HIPAA Compliant Texting</a>
+            <a class="mega-link" href="https://www.textline.com/partners">Partners &amp; Affiliates</a>
+            <a class="mega-link" href="https://help.textline.com/">Help Center</a>
+          </div>
+
+          <div class="mega-col">
+            <div class="col-heading">Library</div>
+            <a class="mega-link" href="https://www.textline.com/blog">Blog</a>
+            <a class="mega-link" href="https://www.textline.com/customers">Customers</a>
+            <a class="mega-link" href="https://www.textline.com/automation-recipes">Automation Recipes</a>
+            <div style="height: 16px;"></div>
+            <div class="col-heading">Company</div>
+            <a class="mega-link" href="https://www.textline.com/about-us">About Us</a>
+            <a class="mega-link" href="https://www.textline.com/contact-us">Contact Us</a>
+            <a class="mega-link" href="https://www.textline.com/impact">Impact</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PARTNERS -->
+      <div class="nav-item">
+        <a class="nav-link" href="https://www.textline.com/partners">PARTNERS</a>
+      </div>
+
+      <!-- PRICING -->
+      <div class="nav-item">
+        <a class="nav-link" href="https://www.textline.com/pricing">PRICING</a>
+      </div>
+
+    </div>
+
+    <div class="nav-cta">
+      <a class="btn-login" href="#">Log in</a>
+      <a class="btn-demo" href="#">Get a demo</a>
+    </div>
+  </nav>
+</div>
+
+<div class="hero">
+  <h1>Textline.com — Proposed Nav Structure</h1>
+  <p>Hover over each top-level item to explore the dropdowns. Mockup for review purposes only.</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-green"></div> Accent: #3ecf8e</div>
+  <div class="legend-item"><div class="legend-dot dot-dark"></div> Nav: #1a1a2e</div>
+  <div class="legend-item" style="color:#9ca3af; font-size:12px;">Links point to live textline.com pages</div>
+</div>
+
+</body>
+</html>

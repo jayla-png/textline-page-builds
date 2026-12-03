@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIPAA, risks line graphic, final</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== Line graphics: site wide, once (same block as Partners). Paste in the head custom code. ===== */
+.pt-graphic{position:relative;width:100%;aspect-ratio:560/440;background:#151515;border-radius:12px;overflow:hidden}
+.pt-graphic--bare{aspect-ratio:302/202;max-width:340px;background:transparent;border-radius:0;overflow:visible}
+.pt-graphic svg{display:block;width:100%;height:100%}
+.pt-graphic .d{stroke-dasharray:1 1;stroke-dashoffset:1}
+.pt-graphic .f{opacity:0}
+.pt-graphic .amb{animation-play-state:paused!important}
+.pt-graphic.go .amb{animation-play-state:running!important}
+@keyframes ptg-slide{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes ptg-drawon{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ptg-on{from{opacity:0}to{opacity:1}}
+@keyframes ptg-quarter{0%{opacity:0}4%,21%{opacity:1}25%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .pt-graphic .d{stroke-dashoffset:0!important}.pt-graphic .f{opacity:1!important}
+  .pt-graphic .amb{animation-delay:0s!important;animation-duration:1ms!important;animation-iteration-count:1!important}}
+</style>
+<style>
+/* ===== HIPAA risks graphic additions: paste in the head custom code, after the block above ===== */
+/* --risk is the warning colour. Not a Core Brand token yet (semantic Error is not set). Change this one value if the brand adds one. */
+:root{--risk:#FF3B3B}
+@keyframes ptg-flash{0%,69%{opacity:0}71%,84%{opacity:1}92%,100%{opacity:0}}
+@keyframes ptg-go-bot{0%{offset-distance:0%;opacity:0;fill:#fff}3%{opacity:1}49%{fill:#fff}50%{fill:#C8FF00}70%{offset-distance:100%;opacity:1;fill:#C8FF00}73%,100%{offset-distance:100%;opacity:0;fill:#C8FF00}}
+@keyframes ptg-go-top{0%{offset-distance:0%;opacity:0;fill:#fff}3%{opacity:1}45%{fill:#fff}62%{fill:var(--risk)}70%{offset-distance:100%;opacity:1;fill:var(--risk)}73%,100%{offset-distance:100%;opacity:0;fill:var(--risk)}}
+@keyframes ptg-pulse{0%,69%{opacity:0;transform:scale(1)}71%{opacity:.9;transform:scale(1)}92%{opacity:0;transform:scale(1.6)}100%{opacity:0;transform:scale(1.6)}}
+</style>
+<style>
+/* ----- this review page only, do not build ----- */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0e0e0e;color:#fff;font-family:Lexend,system-ui,sans-serif;padding:48px}
+header h1{font-size:20px;font-weight:500} header p{color:#ffffff99;font-size:14px;margin-top:6px;max-width:760px;line-height:1.5}
+.item{margin-top:56px;max-width:760px}
+.meta{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
+.num{font-family:'JetBrains Mono',monospace;font-size:11px;color:#C8FF00;padding-top:5px}
+.meta h2{font-size:17px;font-weight:500} .sub{color:#ffffff80;font-size:12px;margin-top:4px;line-height:1.5}
+.replay{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:transparent;
+  color:#fff;border:1px solid #ffffff4d;border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.replay:hover{border-color:#C8FF00;color:#C8FF00}
+.stage{max-width:560px}
+.stage--bare{background:#151515;padding:48px;max-width:none;width:max-content;border-radius:12px}
+.band{margin-top:72px;max-width:760px;border-top:1px solid #ffffff26;padding-top:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#C8FF00}
+.copy{margin-top:28px;max-width:760px;padding:20px 24px;border:1px solid #ffffff1f;border-radius:12px}
+.copy .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#ffffff80}
+.copy h3{font-size:18px;font-weight:500;margin-top:8px}.copy p{color:#ffffffb3;font-size:14px;line-height:1.55;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>HIPAA &middot; Risks of not using a HIPAA-compliant texting service &middot; line graphic &middot; final</h1>
+  <p>One graphic for /security/hipaa. It plays the first time it scrolls into view. Build steps are in FLOWOUT_BUILD_SPEC.md. Everything on this page outside the marked EMBED comments is for review only.</p>
+</header>
+
+<section class="item" id="hipaa-risks">
+  <div class="meta"><span class="num">01</span><div><h2>HIPAA &middot; Risks of not using a HIPAA-compliant texting service</h2>
+    <p class="sub">/security/hipaa &nbsp;&middot;&nbsp; Two paths &nbsp;&middot;&nbsp; Loops after the intro. &nbsp;&middot;&nbsp; Sits in the dark panel, 560 x 440</p></div>
+    <button type="button" class="replay" data-for="hipaa-risks">Replay</button></div>
+  <div class="stage stage--panel">
+<!-- ===== EMBED for HIPAA, Risks of not using a HIPAA-compliant texting service: copy from here ===== -->
+<div class="pt-graphic" role="img" aria-label=""><svg width="560" height="440" viewBox="0 0 560 440" fill="none"><rect class="d" data-t="0" pathLength="1" x="78.0" y="188.0" width="64" height="64" rx="12" fill="#151515" stroke="#ffffffb3" stroke-width="1.5"/><g class="f" data-t="420"><g transform="translate(94.0 204.0)"><svg width="32" height="32" viewBox="0 0 20 20" fill="none" style="color:#ffffffcc"><path d="M15.7803 11.2197C15.4874 10.9268 15.0126 10.9268 14.7197 11.2197C14.4268 11.5126 14.4268 11.9874 14.7197 12.2803L15.9393 13.5H12.75C12.3358 13.5 12 13.8358 12 14.25C12 14.6642 12.3358 15 12.75 15H15.9393L14.7197 16.2197C14.4268 16.5126 14.4268 16.9874 14.7197 17.2803C15.0126 17.5732 15.4874 17.5732 15.7803 17.2803L18.2803 14.7803C18.5732 14.4874 18.5732 14.0126 18.2803 13.7197L15.7803 11.2197Z" fill="currentColor"/><path d="M2 5.25C2 3.73203 3.23054 2.5 4.75 2.5H15.25C16.7695 2.5 18 3.73203 18 5.25V11.318L16.841 10.159C15.9623 9.28033 14.5377 9.28033 13.659 10.159C13.156 10.662 12.9409 11.344 13.0138 12H12.75C11.5074 12 10.5 13.0074 10.5 14.25C10.5 14.5443 10.5565 14.8254 10.6593 15.0831L7.21852 17.8357C6.99339 18.0158 6.68496 18.0509 6.42511 17.926C6.16526 17.8011 6 17.5383 6 17.25V15H4.75C3.23054 15 2 13.768 2 12.25V5.25Z" fill="currentColor" fill-opacity="0.4"/></svg></g></g><path class="d" data-t="140" pathLength="1" d="M142 220C196 220 208 120 262 120H420" stroke="#ffffff59" stroke-width="1.5" stroke-linecap="round" fill="none"/><path class="d" data-t="240" pathLength="1" d="M142 220C196 220 208 320 262 320H420" stroke="#ffffffb3" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle class="amb" cx="0" cy="0" r="4" fill="#ffffff" style="offset-path:path('M142 220C196 220 208 120 262 120H420');offset-rotate:0deg;animation:ptg-go-top 4.2s linear infinite"/><circle class="amb" cx="0" cy="0" r="4" fill="#ffffff" style="offset-path:path('M142 220C196 220 208 320 262 320H420');offset-rotate:0deg;animation:ptg-go-bot 4.2s linear infinite"/><rect class="f" data-t="900" x="291" y="296" width="48" height="48" rx="12" fill="#C8FF00"/><g class="f" data-t="900"><g transform="translate(303.00 308.04) scale(0.5982)"><path d="M2.912 0H37.206C38.81 0 40.12 1.304 40.12 2.904V10.43C40.12 12.028 38.81 13.334 37.206 13.334H26.746L13.374 26.666V13.334H2.914C1.31 13.334 0 12.028 0 10.43V2.904C0 1.304 1.31 0 2.912 0ZM13.374 26.666H23.834C25.438 26.666 26.748 27.972 26.748 29.57V37.096C26.748 38.696 25.438 40 23.834 40H16.286C14.682 40 13.374 38.694 13.374 37.096V26.666Z" fill="#151515"/></g></g><rect class="d" data-t="700" pathLength="1" x="420.0" y="92.0" width="56" height="56" rx="12" fill="#151515" stroke-width="1.5" style="stroke:var(--risk)"/><g class="f" data-t="1050"><g transform="translate(431.0 103.0)"><svg width="34" height="34" viewBox="0 0 20 20" fill="none" style="color:var(--risk)"><g transform="translate(1 1)"><path opacity="0.4" d="M15.9364 12.5151L10.5101 3.11316C10.0902 2.39096 9.33872 1.96045 8.49982 1.96045C7.66092 1.96045 6.90952 2.39106 6.48952 3.11316L6.48852 3.11523L1.06272 12.5156C0.643316 13.2436 0.643316 14.1128 1.06372 14.8398C1.48362 15.5664 2.23562 16 3.07492 16H13.9245C14.7639 16 15.5158 15.5664 15.9357 14.8398C16.3561 14.1127 16.3563 13.2436 15.9364 12.5151Z" fill="currentColor" fill-opacity="0.6"/><path d="M8.5 10.5C8.0859 10.5 7.75 10.1641 7.75 9.75V6.75C7.75 6.3359 8.0859 6 8.5 6C8.9141 6 9.25 6.3359 9.25 6.75V9.75C9.25 10.1641 8.9141 10.5 8.5 10.5Z" fill="currentColor"/><path d="M8.5 13.5C7.948 13.5 7.5 13.05 7.5 12.5C7.5 11.95 7.948 11.5 8.5 11.5C9.052 11.5 9.5 11.9501 9.5 12.5C9.5 13.0499 9.052 13.5 8.5 13.5Z" fill="currentColor"/></g></svg></g></g><rect class="amb" x="420.0" y="92.0" width="56" height="56" rx="12" fill="none" stroke-width="1.5" style="stroke:var(--risk);transform-box:view-box;transform-origin:448px 120px;opacity:0;animation:ptg-pulse 4.2s ease-out infinite"/><rect class="d" data-t="800" pathLength="1" x="420.0" y="292.0" width="56" height="56" rx="12" fill="#151515" stroke-width="1.5" style="stroke:#ffffffb3"/><g class="f" data-t="1150"><g transform="translate(433.0 305.0)"><svg width="30" height="30" viewBox="0 0 20 20" fill="none" style="color:#ffffffcc"><path d="M16.5352 7.29351C16.75 6.23931 16.4327 5.11921 15.6573 4.34381C14.8819 3.56741 13.7608 3.25051 12.7071 3.46541C12.1143 2.56841 11.0977 2.00101 10.001 2.00101C8.90432 2.00101 7.88772 2.56841 7.29492 3.46541C6.24222 3.25011 5.12111 3.56751 4.34471 4.34381C3.56931 5.11921 3.25191 6.23931 3.46681 7.29301C2.56931 7.88631 2.00201 8.90291 2.00201 10C2.00201 11.0971 2.56941 12.1133 3.46681 12.7065C3.25201 13.7607 3.56931 14.8808 4.34471 15.6562C5.12111 16.4321 6.24222 16.749 7.29492 16.5346C7.88772 17.4316 8.90432 17.999 10.001 17.999C11.0977 17.999 12.1143 17.4311 12.7071 16.5342C13.7647 16.7486 14.8819 16.4317 15.6573 15.6563C16.4337 14.8804 16.7511 13.7603 16.5352 12.7066C17.4327 12.1138 18 11.0972 18 10.0001C18 8.90301 17.4326 7.88671 16.5352 7.29351Z" fill="currentColor" fill-opacity="0.2"/><path d="M9.00012 13.5C8.78822 13.5 8.58512 13.4102 8.44252 13.252L6.19252 10.752C5.91522 10.4439 5.94051 9.9698 6.24821 9.6924C6.55581 9.4155 7.02851 9.4395 7.30781 9.7481L8.95622 11.5801L12.6564 6.7915C12.9103 6.4639 13.381 6.4028 13.7091 6.6567C14.0362 6.9096 14.0968 7.3808 13.8439 7.7085L9.59391 13.2085C9.45721 13.3848 9.25012 13.4912 9.02852 13.4995C9.01872 13.5 9.00982 13.5 9.00012 13.5Z" fill="currentColor"/></svg></g></g><rect class="amb" x="420.0" y="292.0" width="56" height="56" rx="12" fill="none" stroke-width="1.5" style="stroke:#C8FF00;transform-box:view-box;transform-origin:448px 320px;opacity:0;animation:ptg-pulse 4.2s ease-out infinite"/><rect class="amb" x="420.0" y="292.0" width="56" height="56" rx="12" fill="none" stroke-width="1.5" style="stroke:#C8FF00;opacity:0;animation:ptg-flash 4.2s linear infinite"/><g class="amb" style="opacity:0;animation:ptg-flash 4.2s linear infinite"><g><g transform="translate(433.0 305.0)"><svg width="30" height="30" viewBox="0 0 20 20" fill="none" style="color:#C8FF00"><path d="M16.5352 7.29351C16.75 6.23931 16.4327 5.11921 15.6573 4.34381C14.8819 3.56741 13.7608 3.25051 12.7071 3.46541C12.1143 2.56841 11.0977 2.00101 10.001 2.00101C8.90432 2.00101 7.88772 2.56841 7.29492 3.46541C6.24222 3.25011 5.12111 3.56751 4.34471 4.34381C3.56931 5.11921 3.25191 6.23931 3.46681 7.29301C2.56931 7.88631 2.00201 8.90291 2.00201 10C2.00201 11.0971 2.56941 12.1133 3.46681 12.7065C3.25201 13.7607 3.56931 14.8808 4.34471 15.6562C5.12111 16.4321 6.24222 16.749 7.29492 16.5346C7.88772 17.4316 8.90432 17.999 10.001 17.999C11.0977 17.999 12.1143 17.4311 12.7071 16.5342C13.7647 16.7486 14.8819 16.4317 15.6573 15.6563C16.4337 14.8804 16.7511 13.7603 16.5352 12.7066C17.4327 12.1138 18 11.0972 18 10.0001C18 8.90301 17.4326 7.88671 16.5352 7.29351Z" fill="currentColor" fill-opacity="0.2"/><path d="M9.00012 13.5C8.78822 13.5 8.58512 13.4102 8.44252 13.252L6.19252 10.752C5.91522 10.4439 5.94051 9.9698 6.24821 9.6924C6.55581 9.4155 7.02851 9.4395 7.30781 9.7481L8.95622 11.5801L12.6564 6.7915C12.9103 6.4639 13.381 6.4028 13.7091 6.6567C14.0362 6.9096 14.0968 7.3808 13.8439 7.7085L9.59391 13.2085C9.45721 13.3848 9.25012 13.4912 9.02852 13.4995C9.01872 13.5 9.00982 13.5 9.00012 13.5Z" fill="currentColor"/></svg></g></g></g></svg></div>
+<!-- ===== to here ===== -->
+  </div>
+</section>
+<script>
+/* ===== Partners line graphics: site wide, once. Paste before </body>. =====
+   Each .pt-graphic plays the first time it scrolls into view: lines draw on (.d), icons fade in (.f)
+   on their data-t timing in ms, then the looping or one-shot parts (.amb) start. Once per page load. */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function init(wrap) {
+    var items = wrap.querySelectorAll(".d,.f"), last = 0;
+    items.forEach(function (el) { last = Math.max(last, +el.getAttribute("data-t") || 0); });
+    function play() {
+      if (reduce) { wrap.classList.add("go"); return; }
+      items.forEach(function (el) {
+        var t = +el.getAttribute("data-t") || 0;
+        setTimeout(function () {
+          if (el.classList.contains("d")) { el.style.transition = "stroke-dashoffset 900ms cubic-bezier(.65,0,.35,1)"; el.style.strokeDashoffset = 0; }
+          else { el.style.transition = "opacity 420ms cubic-bezier(.22,1,.36,1)"; el.style.opacity = 1; }
+        }, t);
+      });
+      setTimeout(function () { wrap.classList.add("go"); }, last + 500);
+    }
+    wrap._play = play;
+    if (!("IntersectionObserver" in window)) { play(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { play(); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(wrap);
+  }
+  function start() { document.querySelectorAll(".pt-graphic").forEach(init); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+<script>
+/* review page only: Replay buttons */
+document.querySelectorAll('.replay').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var stage = document.getElementById(b.dataset.for).querySelector('.stage');
+    var html = stage.innerHTML; stage.innerHTML = html;
+    var g = stage.querySelector('.pt-graphic'); g.classList.remove('go');
+    var items = g.querySelectorAll('.d,.f'); items.forEach(function (el) { el.removeAttribute('style'); });
+    var last = 0; items.forEach(function (el) { last = Math.max(last, +el.getAttribute('data-t') || 0); });
+    requestAnimationFrame(function () {
+      items.forEach(function (el) { var t = +el.getAttribute('data-t') || 0; setTimeout(function () {
+        if (el.classList.contains('d')) { el.style.transition = 'stroke-dashoffset 900ms cubic-bezier(.65,0,.35,1)'; el.style.strokeDashoffset = 0; }
+        else { el.style.transition = 'opacity 420ms cubic-bezier(.22,1,.36,1)'; el.style.opacity = 1; } }, t); });
+      setTimeout(function () { g.classList.add('go'); }, last + 500);
+    });
+  });
+});
+</script>
+</body></html>

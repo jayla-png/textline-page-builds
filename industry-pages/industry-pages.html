@@ -3254,7 +3254,8 @@ EXPORTS.Examples = Examples;
 var h = React.createElement, D = window.TextlineDS;
 
 var PAGES = [
-  { slug: "template", name: "CMS template (Fire and Spark spec)", built: true },
+  { slug: "template", name: "CMS template V1 (first spec)", built: true },
+  { slug: "template-v2", name: "CMS template V2 (final spec)", built: true },
   { slug: "schools", name: "Schools", figma: "965:116933", built: true },
   { slug: "b2b", name: "B2B", built: false },
   { slug: "bank", name: "Bank", built: false },
@@ -3545,6 +3546,13 @@ html.cms-on .ps-page>.cmsx-sum{display:block;max-width:1400px;margin:0 auto;box-
 @media (max-width:809px){.tl-iw .tl-iw__wrap{padding:var(--space-l) var(--space-s)}
   .tl-iw .tl-iw__panel{padding:var(--space-l);gap:var(--space-m)}.tl-iw .tl-iw__title{font-size:28px}}
 @media (prefers-reduced-motion:reduce){.tl-iw .tl-iw__lit{transition:none}}
+/* Fix 2026-11-25: keep the wall inside the page rails at every width. The wall
+   was sized to the window, so below about 1400px its edges ran under the rails.
+   Now it sits in the 1400 frame, inset by the rail plus a gap. */
+.tl-iw:not(.tl-iw--bare) .tl-iw__wrap{max-width:1400px;margin:0 auto;
+  padding-left:calc(var(--layout-rail) + var(--space-3xl));padding-right:calc(var(--layout-rail) + var(--space-3xl))}
+@media (max-width:1199px){.tl-iw:not(.tl-iw--bare) .tl-iw__wrap{padding-left:calc(var(--layout-rail) + var(--space-l));padding-right:calc(var(--layout-rail) + var(--space-l))}}
+@media (max-width:809px){.tl-iw:not(.tl-iw--bare) .tl-iw__wrap{padding-left:calc(var(--layout-rail) + var(--space-s));padding-right:calc(var(--layout-rail) + var(--space-s))}}
 </style>
 <script>
 (function () {
@@ -3957,6 +3965,236 @@ PAGES_BUILT["template"] = function () {
     h("div", { "data-fig": "Footer" }, h(D.Footer, null))
   );
 };
+
+/* ---------- V2: Fire and Spark final spec (Nov 2026). V1 above is unchanged. ---------- */
+/* HIPAA badge icon, transparent cut out shield, Figma Footer Icon 2899:33199 */
+var HIPAA_ICON_CLEAR = "data:image/svg+xml,%3Csvg width=%2220%22 height=%2220%22 viewBox=%220 0 20 20%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cg id=%22Footer Icon%22%3E %3Cg id=%22Art%22%3E %3Cg id=%22Group 818%22%3E %3Cpath id=%22Subtract%22 d=%22M17.5469 0C18.9016 0 20 1.09847 20 2.45312V6.49121C20 12.5984 16.0916 18.02 10.2979 19.9512C10.1044 20.0156 9.8956 20.0156 9.70215 19.9512C3.9084 18.02 0 12.5984 0 6.49121V2.45312C0 1.09847 1.09847 0 2.45312 0H17.5469ZM8.21191 14.585C8.21207 15.0138 8.56238 15.3633 8.99121 15.3633H11.0088C11.4376 15.3633 11.7879 15.0138 11.7881 14.585V12.5664C11.7879 12.1377 11.4376 11.7881 11.0088 11.7881H8.21191V14.585ZM5.41504 4.63672C4.98638 4.63676 4.63694 4.98633 4.63672 5.41504V7.43359C4.63677 7.86232 4.98628 8.21187 5.41504 8.21191H8.21191V11.7881L11.7881 8.21191H14.585C15.0136 8.21174 15.3632 7.86224 15.3633 7.43359V5.41504C15.3631 4.98641 15.0135 4.63689 14.585 4.63672H5.41504Z%22 fill=%22white%22/%3E %3C/g%3E %3C/g%3E %3C/g%3E %3C/svg%3E";
+PAGES_BUILT["template-v2"] = function () {
+  return h("div", { className: "ps-page ind-tpl ind-v2" },
+
+    h("div", { className: "cmsx-sum" },
+      h("h2", null, "V2: Industry collection, field summary (Fire and Spark final spec)"),
+      h("ul", null,
+        h("li", null, h("b", null, "Rich text sections: "), "Problems, Use cases, Benefits and Features are a heading plus one rich text field each. Any number of items, no card grid."),
+        h("li", null, h("b", null, "Why: "), "live pages have odd counts and up to 11 features, 10 use cases, 12 examples. Rich text fits all of them without cutting copy."),
+        h("li", null, h("b", null, "Still item based: "), "steps (optional), stats, message examples, reviews, FAQs, resources, logos."),
+        h("li", null, h("b", null, "Section hide rule: "), "a blank section heading hides the whole section, spacing included."),
+        h("li", null, h("b", null, "Static in the template: "), "nav, footer, closing CTA buttons and badges."),
+        h("li", null, h("b", null, "Toggle V1 / V2 "), "in the top bar to compare with the card based first version."))),
+
+    h("div", { "data-fig": "Nav" }, h(D.Nav, null)),
+
+    /* 1 Hero */
+    h(Sec, { n: 1, name: "Hero", fig: "01 Hero",
+      f: [["H1", "Plain text", "SEO keyword owned by Fire and Spark. Max 10 words."],
+          ["Subhead", "Plain text", "30 words or fewer."],
+          ["Hero image", "Image", "Phone mockup with an industry SMS exchange."],
+          ["Primary CTA text + URL", "Plain text, Link", ""],
+          ["Secondary CTA text + URL", "Plain text, Link", "Hides when text is blank."],
+          ["Trust row", "Option", "Logos, Trust line, or None."],
+          ["Logos", "Multi reference", "Logos library. Shows when Trust row = Logos."],
+          ["Trust line", "Plain text", "Shows when Trust row = Trust line."]] },
+      h(D.TextImage, {
+        layout: "text-left", theme: "on-light", className: "ind-hero", eyebrow: "",
+        title: [h("span", { key: "a", style: { color: "var(--primary-100)" } }, "[Industry]"), " text messaging that [outcome for this industry]"],
+        body: "One subhead of 30 words or fewer. It restates the main keyword and adds one or two concrete benefits for this industry, without repeating the H1.",
+        actions: [h(D.Button, { key: "a1", type: "primary", label: "Send your first [industry] text free" }),
+                  h(D.Button, { key: "a2", type: "outline-dark", label: "Book a demo" })],
+        image: IMG("Hotel"), imageAlt: ""
+      }),
+      h(D.LogoBar, { label: "Trusted by [industry] teams", linkLabel: "" })),
+
+        /* 2 Problems (V2: rich text) */
+    h(Sec, { n: 2, name: "Problems", fig: "02 Problems", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["Body", "Rich text", "H3 headings, paragraphs, lists, links, images. Any number of items."]],
+      flag: "Spec design callout still mentions an icon per item. One rich text field cannot pull from the icon set, so V2 has no icons here." },
+      h(D.Longform, { groups: [{
+        className: "ind-rt", heading: "Why [industry] teams struggle to reach people", intro: "",
+        items: [
+          { level: "H3", heading: "Pain point title 1", body: "One to two sentences on a problem this industry runs into, in its own words. No product mention here." },
+          { level: "H3", heading: "Pain point title 2", body: "One to two sentences on a problem this industry runs into, in its own words. No product mention here." },
+          { level: "H3", heading: "Pain point title 3", body: "One to two sentences on a problem this industry runs into, in its own words. No product mention here." },
+          { level: "H3", heading: "Pain point title 4", body: "One to two sentences on a problem this industry runs into, in its own words. No product mention here." },
+          { level: "H3", heading: "Pain point title 5", body: "One to two sentences on a problem this industry runs into, in its own words. No product mention here." }
+        ]
+      }] })),
+
+    /* 3 Use cases (V2: rich text) */
+    h(Sec, { n: 3, name: "Use cases", fig: "03 Use cases", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["Body", "Rich text", "H3 headings, paragraphs, lists, links, images. Any number of items."]],
+      flag: "Shown with 7 items to show an odd count works. No icons, same reason as Problems." },
+      h(D.Longform, { groups: [{
+        className: "ind-rt", heading: "How [industry] teams use Textline", intro: "",
+        items: [
+          { level: "H3", heading: "Use case title 1", body: "Two to three sentences on one real scenario in this industry. Mix messages the team sends out with conversations it has with people." },
+          { level: "H3", heading: "Use case title 2", body: "Two to three sentences on one real scenario in this industry. Mix messages the team sends out with conversations it has with people." },
+          { level: "H3", heading: "Use case title 3", body: "Two to three sentences on one real scenario in this industry. Mix messages the team sends out with conversations it has with people." },
+          { level: "H3", heading: "Use case title 4", body: "Two to three sentences on one real scenario in this industry. Mix messages the team sends out with conversations it has with people." },
+          { level: "H3", heading: "Use case title 5", body: "Two to three sentences on one real scenario in this industry. Mix messages the team sends out with conversations it has with people." },
+          { level: "H3", heading: "Use case title 6", body: "Two to three sentences on one real scenario in this industry. Mix messages the team sends out with conversations it has with people." },
+          { level: "H3", heading: "Use case title 7", body: "Two to three sentences on one real scenario in this industry. Mix messages the team sends out with conversations it has with people." }
+        ]
+      }] })),
+
+    /* 4 How it works (V2: rich text intro + optional steps) */
+    h(Sec, { n: 4, name: "How it works", fig: "04 How it works", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["Intro", "Rich text", "Paragraphs, numbered steps, links, images."],
+          ["Show steps", "Switch", "Optional step graphic. Hides when off or when no steps are filled in."],
+          ["Step 1 to 5: title, description", "Plain text x10", "Separate fields per step. Blank steps hide."],
+          ["CTA text + URL", "Plain text, Link", ""]] },
+      h(D.SectionLayout, { header: { title: "How to start texting your [audience] with Textline",
+          body: "Intro paragraph in rich text. One or two sentences that set up the steps for this industry." } },
+        h(StepsPreview, null),
+        h("div", { className: "ind-steps-cta" }, h(D.Button, { type: "primary", label: "Create a Free Account" })))),
+
+    /* 5 Benefits (V2: rich text) */
+    h(Sec, { n: 5, name: "Benefits", fig: "05 Benefits", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["Body", "Rich text", "H3 headings, paragraphs, lists, links, images. Any number of items."]] },
+      h(D.Longform, { groups: [{
+        className: "ind-rt", heading: "Why text messaging works for [industry]", intro: "",
+        items: [
+          { level: "H3", heading: "Outcome led benefit 1", body: "One to two sentences on the result for this industry. Outcomes, not features." },
+          { level: "H3", heading: "Outcome led benefit 2", body: "One to two sentences on the result for this industry. Outcomes, not features." },
+          { level: "H3", heading: "Outcome led benefit 3", body: "One to two sentences on the result for this industry. Outcomes, not features." },
+          { level: "H3", heading: "Outcome led benefit 4", body: "One to two sentences on the result for this industry. Outcomes, not features." },
+          { level: "H3", heading: "Outcome led benefit 5", body: "One to two sentences on the result for this industry. Outcomes, not features." }
+        ]
+      }] })),
+
+/* 6 Stats + mid page CTA */
+    h(Sec, { n: 6, name: "Stats + mid page CTA", fig: "06 Stats", hide: "heading is blank (stats only, the CTA bar stays)",
+      f: [["Heading", "Plain text", ""],
+          ["Stats", "Multi reference", "Industry Blocks, type Stat. Value, label, context, source name, source URL. Exactly 3."],
+          ["CTA headline", "Plain text", "Short, specific to this industry."],
+          ["CTA subhead", "Plain text", "Optional. Leaves no gap when blank."],
+          ["CTA button + shader background", "Static", "Create a Free Account. Live shader, full browser width."]] },
+      h(D.CardsStats, {
+        className: "ind-stats", eyebrow: "", title: "[Industry] texting by the numbers", body: "",
+        stats: [["00%", "blue"], ["00%", "green"], ["00x", "red"]].map(function (s) {
+          return { numeral: s[0], color: s[1], texture: STAT_TEX[s[1]], title: "Short label", body: "One sentence of context for this industry.", source: "Source name, linked" };
+        })
+      }),
+      h(Shader, { bar: true }, h(D.CTABar, { color: "ripple", title: "Short headline for this industry", body: "Optional subhead, one short line.", action: { label: "Create a Free Account" } }))),
+
+        /* 7 Features (V2: rich text) */
+    h(Sec, { n: 7, name: "Features", fig: "07 Features", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["Body", "Rich text", "H3 feature names, one line each, links to feature pages, and the See all features link. Section hides fully when empty."]],
+      flag: "V1 used shared feature cards from a library. V2 is per page rich text, so feature descriptions are written per page." },
+      h(D.SectionLayout, { header: null },
+        h(D.LongformGroup, { className: "ind-rt", heading: "Textline features built for [industry]", intro: "" },
+          [1,2,3,4,5,6,7,8,9].map(function (n) {
+            return h(D.LongformItem, { key: n, level: "H3", heading: "Feature name " + n, body: "One sentence on what this feature does for this industry. Links to its feature page." });
+          }).concat([h("div", { key: "all", className: "ind-rt-link" }, h(D.Link, { tone: "light", label: "See all features" }))])))),
+
+    /* 8 Message examples */
+    h(Sec, { n: 8, name: "Message examples", fig: "08 Examples", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["Examples", "Multi reference", "Industry Blocks, type Example. Use case label, full message text with opt out. Add, remove, reorder."]] },
+      h(D.Examples, {
+        eyebrow: "", title: "[Industry] text message examples", body: "", columns: 2,
+        examples: ["Confirmation", "Reminder", "Promotion", "Two way reply"].map(function (l) {
+          return { label: l + " label", message: "Full message text written for this industry, one to two sentences, with the opt out wording at the end. Reply STOP to unsubscribe." };
+        })
+      })),
+
+    /* 9 Social proof */
+    h(Sec, { n: 9, name: "Social proof", fig: "09 Social proof", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["Case study: company, result, logo, URL", "Plain text, Image, Link", "Hides when result is blank. URL optional."],
+          ["Reviews", "Multi reference", "Reviews library. 2 or 3 quotes, static grid."],
+          ["Customer stories link", "Static", "textline.com/customers."]],
+      flag: "V2 spec still allows a carousel past 3 quotes. Kept as a static grid of 3, per Jayla." },
+      h(D.SectionLayout, { header: { title: "What [industry] teams say about Textline" } },
+        h("div", { className: "ind-case-frame" },
+          h("div", { className: "ind-case" },
+            h("div", { className: "ind-case__logo" }, "Logo or photo"),
+            h("div", null,
+              h("p", { className: "ind-case__co" }, "[Company name]"),
+              h("p", { className: "ind-case__result" }, "One to two sentences with a specific, measurable result. A stated result, not a quote."),
+              h(D.Link, { tone: "dark", label: "Read the case study" })))),
+        h("div", { className: "ind-quotes" }, times(3, function (i) {
+          return h(D.QuoteCard, { key: i, rating: 5, quote: "One to two sentence customer quote. At least one from this industry.", name: "Name, role", source: "G2" });
+        })),
+        h("div", { className: "ind-proof-link" }, h(D.Button, { type: "primary", label: "Read customer stories" })))),
+
+    /* 10 Compliance */
+    h(Sec, { n: 10, name: "Compliance", fig: "10 Compliance", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["Body", "Rich text", "Two paragraphs, inline link to the compliance guide."],
+          ["Badges", "Multi reference", "Badges library. Row hides when none are picked."]] },
+      h(D.SectionLayout, { header: null },
+        h(D.LongformGroup, { className: "ind-comp", heading: "SMS compliance for [industry]",
+          intro: "First paragraph: why compliance matters in this industry and what getting it right protects, like trust and deliverability. No legal language up front.\nSecond paragraph: how Textline handles consent, opt outs, and TCPA alignment automatically, naming the framework for this industry where it applies. Links to the compliance guide inline." },
+          h("div", { className: "ind-badges" },
+            h(D.FooterBadge, { icon: "soc", labelTop: "COMPLIANT", labelBottom: "SOC 2" }),
+            h(D.FooterBadge, { icon: "hipaa", labelTop: "COMPLIANT", labelBottom: "HIPAA" }))))),
+
+        /* 11 Integrations (V2: heading + CTA, no intro) */
+    h(Sec, { n: 11, name: "Integrations", fig: "11 Integrations", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["CTA text + URL", "Plain text, Link", ""],
+          ["Integration logos", "Multi reference", "Optional in the spec. The wall uses a fixed layout, so per page logos are an open question."]],
+      flag: "No intro paragraph in V2." },
+      h(window.IntegWall, { title: "Works with the tools your [industry] team already uses", subtitle: null, buttonLabel: "View all integrations" })),
+
+/* 12 Closing CTA */
+    h(Sec, { n: 12, name: "Closing CTA", fig: "12 Closing CTA",
+      f: [["Heading", "Plain text", ""],
+          ["Supporting sentence", "Plain text", ""],
+          ["Show HIPAA / Show SOC 2 / Show G2", "Switch x3", "Trust badges at the bottom. Each hides on its own. G2 badge carries the rating and user count (50,000+ Users, as in the footer)."],
+          ["Eyebrow, buttons, support line, shader", "Static", "Section / CTA Closing (Figma 140:1350). Create a Free Account, Book a Demo. Same on every page."]],
+      flag: "V2 spec still suggests the H2 \"Your first 14 days are on us\". There is no free trial anymore. Spec puts FAQ and Resources after this. Our 2026-10-06 rule keeps the closing CTA directly above the footer. Built in spec order for review." },
+      h(Shader, { close: true },
+        h(D.CTAClosing, {
+        support: [
+          h("span", { key: "q", className: "ind-trust__q" }, "Still have questions? Text us: ",
+            h("a", { href: "sms:+14158494349" }, "+1 415-849-4349"), " or contact us ", h("a", { href: "#" }, "here"), "."),
+          h("span", { key: "b", className: "ind-trust ind-trust__row" },
+            h("span", { className: "tl-footerbadge" },
+              h("span", { className: "tl-footerbadge__icon" }, h("img", { className: "tl-footericon", src: HIPAA_ICON_CLEAR, width: 24, height: 24, alt: "", "aria-hidden": "true", draggable: false })),
+              h("span", { className: "tl-footerbadge__label" },
+                h("span", { className: "tl-footerbadge__top mono-micro" }, "COMPLIANT"),
+                h("span", { className: "tl-footerbadge__bottom body-m-medium" }, "HIPAA"))),
+            h(D.FooterBadge, { icon: "soc", labelTop: "COMPLIANT", labelBottom: "SOC 2" }),
+            h("span", { className: "tl-footerbadge" },
+              h("span", { className: "tl-footerbadge__icon" }, h(D.Icon, { name: "ui-g2", size: 20, title: "G2" })),
+              h("span", { className: "tl-footerbadge__label" },
+                h("span", { className: "tl-footerbadge__top mono-micro", role: "img", "aria-label": "5 out of 5 stars on G2" },
+                  times(5, function (i) { return h(D.Icon, { key: i, name: "ui-star", size: 10 }); })),
+                h("span", { className: "tl-footerbadge__bottom body-m-medium" }, "50,000+ Users"))))],
+        eyebrow: "Get started", title: "Start texting your [audience] today",
+        body: "One supporting sentence that closes on this page's key benefit.",
+        note: "", image: null,
+        action: h("div", { className: "ind-close-actions" },
+          h(D.Button, { type: "white", label: "Create a Free Account" }),
+          h(D.Button, { type: "outline-light", label: "Book a Demo" }))
+      }))),
+
+    /* 13 FAQ */
+    h(Sec, { n: 13, name: "FAQ", fig: "13 FAQ", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["FAQs", "Multi reference", "Industry Blocks, type FAQ. Question, rich text answer. 5 to 8. Answers stay in the page HTML."]] },
+      h(D.FAQ, { title: "Frequently asked questions about [industry] text messaging", action: null,
+        items: times(6, function (i) {
+          return { question: "Question " + (i + 1) + " specific to this industry, in sentence case?", answer: "Two to four sentence answer. Not already covered on the page." };
+        }) })),
+
+        /* 14 Resources (V2: 4 to 8 cards) */
+    h(Sec, { n: 14, name: "Resources", fig: "14 Resources", hide: "heading is blank",
+      f: [["Heading", "Plain text", ""],
+          ["Resources", "Multi reference", "Resources library, title and URL. 4 to 8."]] },
+      h(AdditionalResources, { title: "More resources for [industry] teams",
+        links: [["note", "Resource title 1"], ["quote", "Resource title 2"], ["check", "Resource title 3"], ["survey", "Resource title 4"],
+                ["send", "Resource title 5"], ["secure", "Resource title 6"], ["grow-01", "Resource title 7"], ["people", "Resource title 8"]] })),
+
+h("div", { "data-fig": "Footer" }, h(D.Footer, null))
+  );
+};
 </script>
 
 <style>
@@ -4107,7 +4345,10 @@ function App() {
       h("label", { htmlFor: "ind-page" }, "Page"),
       h("select", { id: "ind-page", value: slug, onChange: function (e) { location.hash = e.target.value; } },
         PAGES.map(function (x, i) { return h("option", { key: x.slug, value: x.slug }, String(i + 1).padStart(2, "0") + "  " + x.name + (x.built ? "" : "  (not built)")); })),
-      pg.slug === "template" ? h("button", { type: "button", onClick: function () { document.documentElement.classList.toggle("cms-on"); } }, "CMS fields on/off") : null,
+      (pg.slug === "template" || pg.slug === "template-v2") ? h("span", { className: "ps-bar__ver", role: "group", "aria-label": "Template version" },
+        h("button", { type: "button", className: pg.slug === "template" ? "is-on" : "", onClick: function () { location.hash = "template"; } }, "V1"),
+        h("button", { type: "button", className: pg.slug === "template-v2" ? "is-on" : "", onClick: function () { location.hash = "template-v2"; } }, "V2")) : null,
+      (pg.slug === "template" || pg.slug === "template-v2") ? h("button", { type: "button", onClick: function () { document.documentElement.classList.toggle("cms-on"); } }, "CMS fields on/off") : null,
       h("span", { className: "ps-bar__status" },
         h("span", { className: "ps-bar__dot" + (pg.built ? " is-built" : "") }),
         pg.figma ? "Built from Figma " + pg.figma : "Not built")),
@@ -4115,6 +4356,26 @@ function App() {
 }
 ReactDOM.createRoot(document.getElementById("app")).render(h(App));
 </script>
+<style>
+/* V1 / V2 toggle in the review bar (review chrome) */
+.ps-bar__ver{display:inline-flex;gap:2px;padding:2px;border:var(--border-default) solid var(--white-20);border-radius:var(--radius-full)}
+.ps-bar .ps-bar__ver button{border:0;padding:4px 12px}
+.ps-bar .ps-bar__ver button.is-on{background:var(--secondary-100);color:var(--dark-100)}
+/* V2 rich text sections: Longform panel, no icons, H3 items with dividers */
+.ind-v2 .ind-rt .tl-lfgroup__items{margin-top:var(--space-l)}
+.ind-rt-link{padding-top:var(--space-l)}
+/* V2 closing CTA trust badges: bigger icons, taller boxes */
+.ind-v2 .ind-trust .tl-footerbadge{padding:12px 16px 12px 12px;gap:var(--space-s)}
+.ind-v2 .ind-trust .tl-footerbadge__icon{width:28px;height:28px}
+.ind-v2 .ind-trust .tl-footerbadge__icon .tl-footericon,.ind-v2 .ind-trust .tl-footerbadge__icon>.tl-icon{width:24px;height:24px}
+.ind-v2 .ind-trust .tl-footerbadge__top .tl-icon{width:11px;height:11px}
+
+.ind-v2 .ind-case-frame{padding:var(--space-s);border:var(--border-default) solid transparent;border-radius:var(--radius-l);margin-bottom:var(--space-l);transition:border-color .2s ease}
+.ind-v2 .ind-case-frame:hover{border-color:var(--dark-12)}
+.ind-v2 .ind-case-frame .ind-case{margin-bottom:0}
+.ind-v2 .ind-quotes .tl-quotecard{min-width:0}
+
+</style>
 <style id="tl-sitewide-link-style">
 /* Sitewide text link style, decided 2026-11-13 (see 05_DECISION_LOG.md).
    Underlined, same colour as the copy around it: Text/1 (black on light, white on dark).
