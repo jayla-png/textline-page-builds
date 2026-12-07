@@ -260,6 +260,8 @@ html,body{overscroll-behavior-y:none}
 .nav-light:not(.pill-dark) .menubtn:hover{border-color:var(--dark-100)!important}
 .nav-light:not(.pill-dark) .menubtn span{background:var(--dark-100)}
 .nav-light:not(.pill-dark) .navbar__back{color:var(--dark-100)}
+/* Gray nav over dark sections: a dark fog band instead of the light one */
+.nav-light .fog.is-dark{background:rgba(21,21,21,.6);border-bottom-color:rgba(255,255,255,.08)}
 /* Dark menus on a dark page: a White/12 edge so the panel reads */
 .nav-light .dd,.nav-light .mnav{box-shadow:var(--elevation-4),inset 0 0 0 1px var(--white-12)}
 
@@ -531,6 +533,7 @@ window.addEventListener("scroll",function(){ if(R0.classList.contains("m-open"))
 function setNav(v){
   var light=v==="light"; R0.classList.toggle("nav-light",light);
   document.querySelector(".page").setAttribute("data-theme",light?"on-dark":"on-light");
+  document.body.setAttribute("data-theme",light?"on-dark":"on-light");
   document.querySelector(".darkband").setAttribute("data-theme",light?"on-light":"on-dark");
   [].forEach.call(document.querySelectorAll(".navtoggle button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-nav")===v?"true":"false");});
   if(window.NAV&&NAV.band&&NAV.start!==undefined)navTick();
