@@ -10,9 +10,9 @@
 <style>
 /* Tokens: copied from the Core Brand values used in the page builds. Nothing new. */
 :root{
---dark-100:#151515;--dark-40:#15151566;--dark-20:#15151533;--dark-12:#1515151f;--dark-8:#15151514;--dark-4:#1515150a;
+--dark-100:#151515;--dark-80:#151515cc;--dark-40:#15151566;--dark-20:#15151533;--dark-12:#1515151f;--dark-8:#15151514;--dark-4:#1515150a;
 --light-100:#cfd0d4;
---white-100:#ffffff;--white-90:#ffffffe6;--white-60:#ffffff99;--white-50:#ffffff80;--white-40:#ffffff66;--white-20:#ffffff33;--white-12:#ffffff1f;--white-8:#ffffff14;
+--white-100:#ffffff;--white-90:#ffffffe6;--white-60:#ffffff99;--white-50:#ffffff80;--white-40:#ffffff66;--white-20:#ffffff33;--white-12:#ffffff1f;--white-8:#ffffff14;--white-4:#ffffff0a;
 --primary-100:#001eff;
 --secondary-100:#c8ff00;--secondary-12:#c8ff001f;
 --control-glass:#ffffff00;
@@ -44,7 +44,7 @@ button{font:inherit}
 .navwrap{position:relative}
 
 /* Pill */
-.navbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--space-m);min-height:61px;padding:var(--space-xs) var(--space-xs) var(--space-xs) var(--space-l);border-radius:var(--radius-full);background:var(--dark-100)}
+.navbar{position:relative;z-index:31;display:flex;align-items:center;justify-content:space-between;gap:var(--space-m);min-height:61px;padding:var(--space-xs) var(--space-xs) var(--space-xs) var(--space-l);border-radius:var(--radius-full);background:var(--dark-100)}
 .navbar__brand{display:inline-flex;align-items:center;flex:none}
 .navbar__brand img{display:block;width:79px;height:16px}
 .navbar__brand .logo-mark{display:none;width:24px;height:24px}
@@ -62,20 +62,21 @@ button{font:inherit}
 .navitem:focus-visible{outline:none;box-shadow:var(--focus-ring-dark)}
 
 /* Plus Icon: 20px box, 12px cross, two 2px strokes. Open state swaps to minus (Textedly pattern). */
-.plus{position:relative;display:block;width:10px;height:10px;flex:none;margin-left:6px;transform:translateY(-1px)}
-.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;border-radius:1px}
-.plus::before{width:10px;height:2px;margin:-1px 0 0 -5px}
-.plus::after{width:2px;height:10px;margin:-5px 0 0 -1px;transition:transform 300ms ease}
-.navitem[aria-expanded="true"] .plus::after{transform:rotate(90deg)}
+/* Plus Icon (Website Design System 1549:115071): 20px, 1.5 stroke. Closed = plus, open = minus.
+   Sits 1px higher so it lines up with the middle of the label's capital letters. */
+.plus{display:block;width:20px;height:20px;flex:none;transform:translateY(-1px)}
+.plus svg{display:block;width:20px;height:20px}
+.plus .v{transform-box:view-box;transform-origin:10px 10px;transition:transform 300ms ease}
+.navitem[aria-expanded="true"] .plus .v{transform:rotate(90deg)}
 
 /* Actions */
 .navbar__actions{display:flex;align-items:center;gap:var(--space-s);flex:none}
 .google{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--radius-full);background:transparent;cursor:pointer;flex:none;transition:transform 250ms ease}
-.google__ring{position:absolute;inset:0;border-radius:var(--radius-full);background:conic-gradient(from 90deg,#4285f4 0turn,#4285f4 .06turn,#34a353 .26turn,#fbbc05 .49turn,#ff5c31 .72turn,#ea4335 .84turn,#a142f4 .93turn,#4285f4 1turn)}
+/* Google ring: smooth gradient, red fades into blue with a little purple between. Spins 8s a turn all the time, 2x on hover or focus (script below). */
+.google__ring{position:absolute;inset:0;border-radius:var(--radius-full);background:conic-gradient(from 90deg,#4285f4 0turn,#4285f4 .06turn,#34a353 .26turn,#fbbc05 .49turn,#ff5c31 .66turn,#ea4335 .78turn,#4285f4 1turn);animation:spin 8s linear infinite}
 .google__disc{position:absolute;inset:var(--border-thick);display:flex;align-items:center;justify-content:center;border-radius:var(--radius-full);background:linear-gradient(180deg,#1c1c1c,#0e0e0e);transition:inset 250ms ease}
 .google img{display:block;width:15px;height:16px}
 .google:hover{transform:scale(1.08)}
-.google:hover .google__ring{animation:spin 1.6s linear infinite}
 .google:hover .google__disc{inset:var(--border-heavy)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -140,8 +141,8 @@ button{font:inherit}
 .scrim.is-on{opacity:1;visibility:visible;transition:opacity 250ms ease,visibility 0s}
 
 /* Tablet (1199 and below, same as the page builds): links and Google hide, hamburger appears. Log In stays. */
-.menubtn{display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2xs);width:44px;height:44px;padding:0;border:0;border-radius:var(--radius-full);background:none;cursor:pointer;flex:none}
-.menubtn span{display:block;width:18px;height:2px;border-radius:1px;background:var(--white-100)}
+.menubtn{display:none;flex-direction:column;align-items:center;justify-content:center;gap:3.5px;width:44px;height:44px;padding:0;border:0;border-radius:var(--radius-full);background:none;cursor:pointer;flex:none}
+.menubtn span{display:block;width:16px;height:1.5px;border-radius:1px;background:var(--white-100)}
 .menubtn:focus-visible{outline:none;box-shadow:var(--focus-ring-dark)}
 @media (max-width:1199px){
   :root{--gutter:72px}
@@ -152,6 +153,122 @@ button{font:inherit}
   .menubtn{display:flex}
   .dd,.scrim{display:none}
 }
+/* Fixed nav (BUILD-NOTES section 14). The pill scrolls with the page until it is 16px from the top, then stays fixed.
+   A full width frosted band fades in behind it: light gray fog over light sections, white fog over dark sections.
+   The grid lines are redrawn crisp on the band, and the page's own lines are clipped under it. */
+html,body{overscroll-behavior-y:none}
+.fog{position:fixed;left:0;right:0;top:0;z-index:12;pointer-events:none;opacity:0;transition:opacity 250ms ease,background-color 300ms ease,border-color 300ms ease;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);background:rgba(207,208,212,.55);border-bottom:1px solid rgba(21,21,21,.08)}
+.fog.is-dark{background:rgba(255,255,255,.16);border-bottom-color:rgba(255,255,255,.12)}
+.is-stuck .fog{opacity:1}
+.fog__frame{position:relative;max-width:1400px;height:100%;margin:0 auto}
+.is-stuck .navwrap{position:fixed;z-index:40}
+/* Mockup only: a dark section so the fog can be seen switching */
+.darkband{position:relative;margin:80px calc(50% - 50vw);padding:120px max(var(--gutter),calc(50vw - 700px + var(--gutter)));background:var(--dark-100)}
+.darkband .sk{background:var(--white-8)}
+/* ---- Tablet and phone menu: drawers (Textedly pattern) ---- */
+.navbar__brand{position:relative}
+.navbar__back{position:absolute;z-index:2;left:var(--space-xs);top:50%;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:var(--radius-full);background:none;color:var(--white-100);cursor:pointer;opacity:0;pointer-events:none;transform:translateX(8px);transition:opacity 200ms ease,transform 260ms var(--ease)}
+.navbar__back svg{display:block;width:20px;height:20px}
+.navbar__back:focus-visible{outline:none;box-shadow:var(--focus-ring-dark)}
+.navbar__brand{transition:opacity 200ms ease}
+.m-sub .navbar__back{opacity:1;pointer-events:auto;transform:none}
+.m-sub .navbar__brand{opacity:0;pointer-events:none}
+.menubtn{border:var(--border-default) solid var(--white-20)!important;transition:border-color 150ms ease}
+.menubtn:hover{border-color:var(--white-60)!important}
+.menubtn span{transition:transform 300ms var(--ease),opacity 200ms ease}
+.m-open .menubtn span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.m-open .menubtn span:nth-child(2){opacity:0}
+.m-open .menubtn span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.mnav{display:none}
+@media (max-width:1199px){
+  .mnav{display:block;position:absolute;left:0;right:0;top:calc(100% + var(--space-s));height:var(--mnav-fit,var(--mnav-h,70vh));z-index:30;border-radius:var(--radius-l);background:var(--dark-100);box-shadow:var(--elevation-4);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity 220ms ease,transform 260ms var(--ease),visibility 0s linear 260ms}
+  .m-open .mnav{opacity:1;visibility:visible;transform:none;transition:opacity 220ms ease,transform 260ms var(--ease),height 320ms var(--ease),visibility 0s}
+  .m-open .scrim{display:block}
+}
+.mnav__level{position:absolute;inset:0;display:flex;flex-direction:column;transition:transform 320ms var(--ease),opacity 220ms ease}
+.mnav__scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-xs) var(--space-l) var(--space-l)}
+.mnav__sub{transform:translateX(100%);opacity:0}
+.m-sub .mnav__root{transform:translateX(-30%);opacity:0;pointer-events:none}
+.m-sub .mnav__sub{transform:none;opacity:1}
+.mrow{display:flex;align-items:center;justify-content:space-between;width:100%;padding:var(--space-l) 0;border:0;border-bottom:var(--border-default) solid var(--white-12);background:none;color:var(--white-100);font-size:18px;line-height:1.4;font-weight:500;text-align:left;cursor:pointer;transition:color 150ms ease}
+.mnav__scroll > .mrow:last-child{border-bottom:0}
+.mrow:hover,.mrow:focus-visible,.mrow.is-current{color:var(--secondary-100);outline:none}
+.mrow__arrow{display:block;width:20px;height:20px;flex:none;color:var(--light-100);transition:color 150ms ease,transform 200ms ease}
+.mrow__arrow svg{display:block;width:20px;height:20px}
+.mrow:hover .mrow__arrow,.mrow:focus-visible .mrow__arrow{color:var(--secondary-100);transform:translateX(2px)}
+.mnav__login{display:none;margin-top:var(--space-l);width:100%}
+.mnav__head{padding:var(--space-l) 0 var(--space-m);border-bottom:var(--border-default) solid var(--white-12);font-size:22px;line-height:1.3;font-weight:500;color:var(--white-100)}
+.mgroup{padding-top:var(--space-xl)}
+.mgroup .col__title{padding-bottom:var(--space-xs)}
+.mlink{display:block;margin:0 calc(var(--space-s) * -1);padding:var(--space-s);border-radius:var(--radius-s);color:var(--white-90);font-size:16px;line-height:1.5;font-weight:400;transition:background-color 150ms ease,color 150ms ease}
+.mlink:hover,.mlink:focus-visible{background:var(--secondary-12);color:var(--secondary-100);outline:none}
+.mnav__groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:var(--space-xl)}
+.mgroup .cta{margin-top:var(--space-xs);font-size:14px}
+.mnav__foot{display:none;padding:var(--space-m) var(--space-l) var(--space-l);border-top:var(--border-default) solid var(--white-12)}
+.mnav__foot .btn{width:100%}
+
+/* Phone (809 and below): smaller pill, Start Free stays, Log In moves into the menu */
+@media (max-width:809px){
+  :root{--gutter:40px}
+  .navband{padding:var(--space-l) var(--gutter)}
+  .rails span{width:24px}
+  .navbar{min-height:52px;padding:var(--space-xs) var(--space-xs) var(--space-xs) var(--space-m)}
+  .btn{height:36px;padding:0 var(--space-m)}
+  .btn--outline-light{display:none}
+  .navbar__actions .btn--outline-light{display:none}
+  .menubtn{width:36px;height:36px}
+  .menubtn span{width:14px}
+  .mnav__groups{grid-template-columns:1fr}
+  .mnav{position:fixed;inset:0;height:auto;top:0;border-radius:0;box-shadow:none;transform:none;transition:opacity 200ms ease,visibility 0s linear 200ms}
+  .m-open .mnav{transition:opacity 200ms ease,visibility 0s}
+  .mnav__level{top:var(--mnav-top,88px)}
+  .mnav__root .mnav__scroll{transform:translateY(8px);transition:transform 260ms var(--ease)}
+  .m-open .mnav__root .mnav__scroll{transform:none}
+  .mnav__scroll{padding:0 var(--gutter) var(--space-l)}
+  .mnav__foot{display:block;padding:var(--space-m) var(--gutter) max(var(--space-l),env(safe-area-inset-bottom))}
+  .m-open .scrim{display:none}
+  .mnav__foot .btn--outline-light{display:flex;width:100%;height:45px}
+  /* On the black screen the pill edge disappears, so the logo and X slide out to line up with the menu text edges */
+  /* A faint pill outline appears on the black, same White/20 as the menu button ring */
+  .navbar{transition:box-shadow 200ms ease,padding 260ms var(--ease)}
+  .m-open .navbar{box-shadow:inset 0 0 0 1px var(--white-20)}
+
+  .darkband{padding:80px 20px}
+  .sk-row{grid-template-columns:1fr}
+}
+/* ---- Gray nav (Figma Nav Color=Light, 1100:6919): Light/100 pill on dark pages ----
+   Menus stay dark in both versions. The phone menu is always dark, so the pill switches back to dark while it is open. */
+.nav-light body{background:var(--dark-100)}
+.nav-light .page > .rails i{background:#000}
+.nav-light .page > .rails i+i{background:var(--white-4)}
+.nav-light .body .sk{background:var(--white-8)}
+.nav-light .darkband{background:var(--light-100)}
+.nav-light .darkband .sk{background:var(--dark-8)}
+.navbar{transition:background-color 200ms ease,box-shadow 200ms ease,padding 260ms var(--ease)}
+.navbar__brand img{transition:filter 200ms ease}
+.nav-light:not(.pill-dark) .navbar{background:var(--light-100)}
+.nav-light:not(.pill-dark) .navbar__brand img{filter:brightness(0) invert(.082)}
+.nav-light:not(.pill-dark) .navitem{color:var(--dark-80)}
+.nav-light:not(.pill-dark) .navitem:hover,.nav-light:not(.pill-dark) .navitem.is-current,.nav-light:not(.pill-dark) .navitem[aria-expanded="true"]{color:var(--primary-100)}
+.nav-light:not(.pill-dark) .navitem:focus-visible,.nav-light:not(.pill-dark) .btn:focus-visible,.nav-light:not(.pill-dark) .google:focus-visible,.nav-light:not(.pill-dark) .menubtn:focus-visible,.nav-light:not(.pill-dark) .navbar__back:focus-visible{box-shadow:var(--focus-ring)}
+.nav-light:not(.pill-dark) .hoverpill{background:var(--dark-8)}
+.nav-light:not(.pill-dark) .navbar .btn--outline-light{border-color:var(--dark-20);color:var(--dark-100);--wipe:var(--dark-100);--wipe-ink:var(--white-100)}
+.nav-light:not(.pill-dark) .navbar .btn--outline-light:hover{border-color:var(--dark-100)}
+.nav-light:not(.pill-dark) .navbar .btn--white{background-color:var(--primary-100);color:var(--white-100)}
+.nav-light:not(.pill-dark) .navbar .btn--white:hover{color:var(--dark-100);background-color:var(--secondary-100)}
+.nav-light:not(.pill-dark) .menubtn{border-color:var(--dark-20)!important}
+.nav-light:not(.pill-dark) .menubtn:hover{border-color:var(--dark-100)!important}
+.nav-light:not(.pill-dark) .menubtn span{background:var(--dark-100)}
+.nav-light:not(.pill-dark) .navbar__back{color:var(--dark-100)}
+/* Dark menus on a dark page: a White/12 edge so the panel reads */
+.nav-light .dd,.nav-light .mnav{box-shadow:var(--elevation-4),inset 0 0 0 1px var(--white-12)}
+
+/* Mockup only: Dark nav / Gray nav switch */
+.navtoggle{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.18);font-family:var(--font-body);font-size:12px}
+.navtoggle button{border:0;border-radius:999px;padding:6px 12px;background:none;color:#151515;cursor:pointer;font:inherit}
+.navtoggle button[aria-pressed="true"]{background:#151515;color:#fff}
+.m-open .navtoggle{display:none}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -162,6 +279,7 @@ button{font:inherit}
   <header class="navband">
     <div class="navwrap" id="navwrap">
       <nav class="navbar" aria-label="Main">
+        <button class="navbar__back" type="button" id="mback" aria-label="Back to menu" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11.8 3.7L7.29999 10L11.8 16.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <a class="navbar__brand" href="https://www.textline.com/" target="_blank" rel="noopener"><img class="logo-full" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzkiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCA3OSAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzgxXzUpIj4KPHBhdGggZD0iTTguODY2ODUgMy40Mzc5N1YxNS42NDI3SDUuMDQ5OTRWMy40Mzc5N0gwVjAuMDk2MjA3N0gxMy45MTY4VjMuNDM3OTdIOC44NjY4NVpNMjIuNjY5OCAxMC43Njc1SDE0LjEwNTNDMTQuNDA3NyAxMi4xNTk1IDE1LjM2MTkgMTMuMDE5NSAxNi42MTg1IDEzLjAxOTVDMTcuNDc4NSAxMy4wMTk1IDE4LjQ3OTggMTIuODA5NCAxOS4xMDgxIDExLjY3MjZMMjIuNDEyNiAxMi4zNDYxQzIxLjQxMzIgMTQuODA2MiAxOS4yOTQ2IDE1Ljk5MDIgMTYuNjE4NSAxNS45OTAyQzEzLjI0MzMgMTUuOTkwMiAxMC40NTEzIDEzLjUwNjQgMTAuNDUxMyA5LjgxNzE1QzEwLjQ1MTMgNi4xNTE0MyAxMy4yNDMzIDMuNjQ0MTMgMTYuNjQyIDMuNjQ0MTNDMTkuOTQ2NSAzLjY0NDEzIDIyLjU5OTEgNi4wMTIwMyAyMi42Njk4IDkuODE3MTVWMTAuNzY3NVpNMTQuMTc0IDguNDkzOEgxOC45OTIzQzE4LjY0MjggNy4yNDExMyAxNy43MTIxIDYuNjYxOTIgMTYuNjQyIDYuNjYxOTJDMTUuNTkzNiA2LjY2MTkyIDE0LjUyMzUgNy4zMTE4MiAxNC4xNzQgOC40OTM4Wk0zNC42NzIyIDE1LjY1MDVIMzAuMzlMMjguMTU1NiAxMi4yODcyTDI1Ljg5NzcgMTUuNjUwNUgyMS42MzlMMjUuNDc5NCAxMC4wMTM1TDIxLjYzOSAzLjk3OTg3SDI1Ljg5NzdMMjguMTU1NiA3LjYwMDQ0TDMwLjM5IDMuOTc5ODdIMzQuNjcyMkwzMC44MDgyIDEwLjAxMzVMMzQuNjcyMiAxNS42NTA1Wk00OS4wMzA4IDE1LjY1MDVWNC4wMDM0NEg1Mi43NTM1VjE1LjY1MDVINDkuMDMwOFpNNjUuODk0NyA4LjUwMzYyVjE1LjY1MDVINjIuMTkzNlY5LjI5MjkyQzYyLjE5MzYgNy45MjQ0MSA2MS4zNzg4IDYuOTk1NyA2MC4xOTI5IDYuOTk1N0M1OC43MjYyIDYuOTk1NyA1Ny43NzIgNy45OTUwOSA1Ny43NzIgMTAuMjQ1MlYxNS42NTA1SDU0LjA0NzRWNC4wMDM0NEg1Ny43NzJWNS4xMTY3QzU4LjY1NTUgNC4xODggNTkuODkwNSAzLjY1NTkxIDYxLjM1NTMgMy42NTU5MUM2NC4wNzg1IDMuNjU1OTEgNjUuODk0NyA1LjU4MDA3IDY1Ljg5NDcgOC41MDM2MlpNNzguNzE3OSAxMC43NzkySDcwLjE1MzRDNzAuNDU1OCAxMi4xNzEzIDcxLjQxIDEzLjAyOTMgNzIuNjY2NiAxMy4wMjkzQzczLjUyODUgMTMuMDI5MyA3NC41Mjk5IDEyLjgyMTIgNzUuMTU4MiAxMS42ODQ0TDc4LjQ2MjYgMTIuMzU1OUM3Ny40NjEzIDE0LjgxNjEgNzUuMzQyNyAxNiA3Mi42NjY2IDE2QzY5LjI5MzQgMTYgNjYuNDk5NSAxMy41MTYzIDY2LjQ5OTUgOS44MjY5N0M2Ni40OTk1IDYuMTYxMjUgNjkuMjkzNCAzLjY1NTkxIDcyLjY5MDEgMy42NTU5MUM3NS45OTQ2IDMuNjU1OTEgNzguNjQ5MiA2LjAyMTg0IDc4LjcxNzkgOS44MjY5N1YxMC43NzkyWk03MC4yMjQxIDguNTAzNjJINzUuMDQwNEM3NC42OTA5IDcuMjUwOTUgNzMuNzYwMiA2LjY3MTc0IDcyLjY5MDEgNi42NzE3NEM3MS42NDM2IDYuNjcxNzQgNzAuNTczNiA3LjMyMTYzIDcwLjIyNDEgOC41MDM2MlpNNDQuMDE0MiAwSDQ3LjczNjlWMTUuNjUwNUg0NC4wMTQyVjBaTTQwLjk2MzEgMTIuNjgxOEM0MS40NzU1IDEyLjY4MTggNDIuMzg4NSAxMi40NDAzIDQyLjg3NzQgMTIuMTYxNVYxNS40NTgxQzQyLjE1MDkgMTUuNzgwMSA0MS4zNTM4IDE2IDQwLjMzNDggMTZDMzcuNDI2OSAxNiAzNS42ODE0IDE0LjQyMTQgMzUuNjgxNCAxMS4zNTg0VjYuOTUwNTVIMzMuNzI1OUwzNS42ODE0IDQuMDAzNDRWMC4wNTEwNDkySDM5LjQwNDFWNC4wMDM0NEg0Mi44NDhWNi45NTA1NUgzOS40MDQxVjEwLjk4NzRDMzkuNDA0MSAxMi4xOTQ5IDM5Ljk4NzIgMTIuNjgxOCA0MC45NjMxIDEyLjY4MThaTTQ4Ljk0NjQgMEg1Mi43NTM1VjMuMTA2MTVINDguOTQ2NFYwWiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF84MV81Ij4KPHJlY3Qgd2lkdGg9Ijc4LjcxNzkiIGhlaWdodD0iMTYiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==" alt="Textline" width="79" height="16"><img class="logo-mark" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0LjA3MiIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0LjA3MiAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Ik1hcmsiIGNsaXAtcGF0aD0idXJsKCNjbGlwMF8wXzgpIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTEuNzQ3MiAwSDIyLjMyMzZDMjMuMjg2IDAgMjQuMDcyIDAuNzgyNCAyNC4wNzIgMS43NDI0VjYuMjU4QzI0LjA3MiA3LjIxNjggMjMuMjg2IDguMDAwNCAyMi4zMjM2IDguMDAwNEgxNi4wNDc2TDguMDI0NCAxNS45OTk2VjguMDAwNEgxLjc0ODRDMC43ODYgOC4wMDA0IDAgNy4yMTY4IDAgNi4yNThWMS43NDI0QzAgMC43ODI0IDAuNzg2IDAgMS43NDcyIDBaTTguMDI0NCAxNS45OTk2SDE0LjMwMDRDMTUuMjYyOCAxNS45OTk2IDE2LjA0ODggMTYuNzgzMiAxNi4wNDg4IDE3Ljc0MlYyMi4yNTc2QzE2LjA0ODggMjMuMjE3NiAxNS4yNjI4IDI0IDE0LjMwMDQgMjRIOS43NzE2QzguODA5MiAyNCA4LjAyNDQgMjMuMjE2NCA4LjAyNDQgMjIuMjU3NlYxNS45OTk2WiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8wXzgiPgo8cmVjdCB3aWR0aD0iMjQuMDcyIiBoZWlnaHQ9IjI0IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" alt="Textline" width="24" height="24"></a>
         <div class="navbar__links" id="links">
           <span class="hoverpill" id="hoverpill" aria-hidden="true"></span>
@@ -174,6 +292,10 @@ button{font:inherit}
         </div>
       </nav>
       <div class="dd" id="dd" role="region" aria-label="Menu"></div>
+      <div class="mnav" id="mnav" role="dialog" aria-label="Menu">
+        <div class="mnav__level mnav__root"><div class="mnav__scroll" id="mroot"></div></div>
+        <div class="mnav__level mnav__sub" id="msub"></div>
+      </div>
     </div>
   </header>
 
@@ -189,9 +311,18 @@ button{font:inherit}
       </div>
       <div class="sk" style="height:420px;border-radius:16px"></div>
     </div>
+    <section class="darkband" data-theme="on-dark">
+      <div class="sk" style="width:140px;height:14px;margin-bottom:24px"></div>
+      <div class="sk" style="width:60%;height:44px;margin-bottom:40px"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px"><div class="sk" style="height:260px"></div><div class="sk" style="height:260px"></div><div class="sk" style="height:260px"></div></div>
+    </section>
+    <div class="sk-row"><div class="sk" style="height:360px"></div><div class="sk-stack"><div class="sk" style="width:80%;height:40px"></div><div class="sk" style="width:90%;height:16px"></div><div class="sk" style="width:70%;height:16px"></div></div></div>
+    <div class="sk" style="height:420px;margin-top:80px"></div>
   </main>
 </div>
 <div class="scrim" id="scrim"></div>
+<div class="navtoggle" role="group" aria-label="Nav color"><button type="button" data-nav="dark" aria-pressed="true">Dark nav</button><button type="button" data-nav="light" aria-pressed="false">Gray nav</button></div>
+<div class="fog" id="fog" aria-hidden="true"><div class="fog__frame"><div class="rails"><span><i></i><i></i></span><span><i></i><i></i></span></div></div></div>
 
 
 <script>
@@ -202,7 +333,7 @@ var MENUS = [
   {id:"product", label:"Product", icons:false, cols:[
     {h:"Channels", items:[["SMS/MMS Messaging","/platform-solutions/sms-and-mms"],["Two-Way Texting","/platform-solutions/two-way-texting"],["Group Messaging","/features/group-messaging"],["Announcements","/features/announcements"],["Webchat","/features/webchat"],["Facebook Messenger","/integrations/facebook-messenger"],["Instagram","/integrations/instagram-business"]]},
     {h:"Core Features", items:[["Universal Inbox","/features/unified-inbox"],["Automations","/features/automations"],["Surveys","/features/surveys"],["Metrics","/features/metrics"],["Messaging Dashboard","/features/messaging-conversation-dashboard"],["Mobile Apps","/features/mobile-apps"],["API","/features/api"]], cta:["View All Features","/see-all-features"]},
-    {h:"Partner Integrations", items:[["Twilio","/integrations/twilio"],["Salesforce","/integrations/salesforce"],["Zendesk Support","/integrations/zendesk"],["Slack","/integrations/slack"],["Pipedrive","/integrations/pipedrive"],["Chrome Plugin","/integrations/chrome"]], cta:["View All Integrations","/integrations"]}
+    {h:"Partner Integrations", items:[["Twilio","/integrations/twilio"],["Salesforce","/integrations/salesforce"],["Zendesk Support","/integrations/zendesk"],["Slack","/integrations/slack"],["Pipedrive","/integrations/pipedrive"],["Chrome Plugin","/integrations/chrome"],["HubSpot","/integrations/hubspot"]], cta:["View All Integrations","/integrations"]}
   ]},
   {id:"solutions", label:"Solutions", icons:false, cols:[
     {h:"By Team", items:[["Support","/support","support"],["Sales","/sales","money"],["Operations","/operations","settings"],["Marketing","/marketing","magnet"]]},
@@ -210,10 +341,10 @@ var MENUS = [
     {h:"Platform Solutions", items:[["Toll Free Texting","/platform-solutions/toll-free-texting","phone"],["Text Surveys","/platform-solutions/text-survey","survey"],["Automated Texting","/platform-solutions/automated-text-message-service","automate"],["Bulk SMS","/platform-solutions/bulk-sms-platform","send"],["Landline Text Message","/platform-solutions/landline-text-message","telephone"],["Mass Texting","/platform-solutions/mass-texting","announce"]], cta:["View all","/see-all-key-topics"]}
   ]},
   {id:"industries", label:"Industries", icons:false, cols:[
-    {grid:true, items:[["Healthcare","/industries/healthcare","medical"],["Insurance","/industries/insurance","umbrella"],["Ecommerce","/industries/ecommerce","cart"],["Legal","/industries/lawyer","gavel"],["Education","/industries/higher-education","college"],["Real Estate","/industries/real-estate","home"],["Schools","/industries/schools","book"]], cta:["View All Industries","/see-all-industries"]}
+    {grid:true, items:[["Healthcare","/industries/healthcare","medical"],["Insurance","/industries/insurance","umbrella"],["Ecommerce","/industries/ecommerce","cart"],["Legal","/industries/lawyer","gavel"],["Education","/industries/higher-education","college"],["Real Estate","/industries/real-estate","home"],["Schools","/industries/schools","book"],["Government","/industries/government","flag"]], cta:["View All Industries","/see-all-industries"]}
   ]},
   {id:"resources", label:"Resources", icons:false, cols:[
-    {h:"App Overview", items:[["How it Works","/how-it-works","lightbulb"],["Security & Compliance","/security-and-compliance-portal","security"],["HIPAA Compliant Texting","/security/hipaa","secure"],["Partners & Affiliates","/partners","handshake"],["Help Center","https://help.textline.com/","document"]]},
+    {h:"App Overview", items:[["How it Works","/how-it-works","lightbulb"],["Security & Compliance","/security-and-compliance-portal","security"],["HIPAA Compliant Texting","/security/hipaa","secure"],["Help Center","https://help.textline.com/","document"]]},
     {h:"Library", items:[["Blog","/blog","note"],["Customers","/customers","star"],["Automation Recipes","/automation-recipes","apps"]]},
     {h:"Company", items:[["About Us","/about-us","people"],["Contact Us","/contact-us","message-1"],["Impact","/impact","love"]]}
   ]}
@@ -231,7 +362,7 @@ MENUS.forEach(function(m,idx){
   order.push(m.id);
   var b=document.createElement("button");
   b.type="button";b.className="navitem";b.id="t-"+m.id;b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","p-"+m.id);
-  b.innerHTML='<span>'+m.label+'</span><span class="plus" aria-hidden="true"></span>';
+  b.innerHTML='<span>'+m.label+'</span><span class="plus" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5" stroke="currentColor" stroke-width="1.5"/><path class="v" d="M10 4.5V15.5" stroke="currentColor" stroke-width="1.5"/></svg></span>';
   linksEl.appendChild(b);triggers[m.id]=b;
 
   var p=document.createElement("div");
@@ -281,8 +412,8 @@ function place(id){
   x=Math.max(0,Math.min(x,wr.width-s.w));
   dd.style.width=s.w+"px";dd.style.height=s.h+"px";dd.style.setProperty("--x",Math.round(x)+"px");
 }
-/* You are here: set with ?page=product|solutions|industries|resources|partners|pricing. Mockup default: Solutions. */
-var PAGE=(new URLSearchParams(location.search).get("page")||"solutions").toLowerCase();
+/* You are here: set with ?page=product|solutions|industries|resources|partners|pricing. Mockup default: none. */
+var PAGE=(new URLSearchParams(location.search).get("page")||"").toLowerCase(); /* no current page by default; preview one with ?page=pricing */
 function currentEl(){return document.getElementById("t-"+PAGE)||document.getElementById("l-"+PAGE);}
 function restPill(){pill.style.opacity="0";} /* the pill is hover only; the current page shows Lime text */
 function movePill(el){
@@ -336,6 +467,7 @@ Object.keys(triggers).forEach(function(id){
 });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&current){var t=triggers[current];close();t.focus();} });
 document.addEventListener("click",function(e){ if(current&&!wrap.contains(e.target))close(); });
+document.querySelector(".navbar__brand").addEventListener("click",function(e){ if(document.documentElement.classList.contains("m-sub")){ e.preventDefault(); mBack(); } });
 window.addEventListener("resize",function(){alignCtas();if(current)place(current);});
 
 
@@ -357,7 +489,88 @@ function tight(){
 window.addEventListener("resize",function(){ if(window.innerWidth<1200&&current)close(); fit(); if(!current&&!hoverEl){pill.style.transition="none";restPill();void pill.offsetWidth;pill.style.transition="";} });
 (function(){var el=currentEl(); if(el){el.classList.add("is-current");el.setAttribute("aria-current","page");}})();
 function initPill(){pill.style.opacity="0";}
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){alignCtas();fit();initPill();});} alignCtas();fit();initPill();
+/* ---- Tablet and phone menu ---- */
+var mnav=document.getElementById("mnav"), mroot=document.getElementById("mroot"), msub=document.getElementById("msub"), mbtn=document.querySelector(".menubtn"), mback=document.getElementById("mback"), R0=document.documentElement;
+(function(){
+  var h="";
+  MENUS.forEach(function(m){ h+='<button class="mrow'+(m.id===PAGE?' is-current':'')+'" type="button" data-sub="'+m.id+'"><span>'+m.label+'</span><span class="mrow__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M8.2 16.3L12.7 10L8.2 3.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>'; });
+  LINKS.forEach(function(l){ h+='<a class="mrow'+(l[0].toLowerCase()===PAGE?' is-current':'')+'" href="'+U+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'; });
+  mroot.innerHTML=h;
+  mroot.parentNode.insertAdjacentHTML("beforeend",'<div class="mnav__foot"><a class="btn btn--outline-light" href="#">Log In</a></div>');
+})();
+function mFit(){
+  var sub=R0.classList.contains("m-sub"), lvl=sub?msub:mroot.parentNode, sc=lvl.querySelector(".mnav__scroll"), ft=lvl.querySelector(".mnav__foot");
+  if(!sc||!sc.lastElementChild)return; var last=sc.lastElementChild, need=last.offsetTop+last.offsetHeight+parseFloat(getComputedStyle(sc).paddingBottom)+(ft&&getComputedStyle(ft).display!=="none"?ft.offsetHeight:0);
+  var max=parseFloat(getComputedStyle(R0).getPropertyValue("--mnav-h"))||600; R0.style.setProperty("--mnav-fit",Math.min(need,max)+"px");
+}
+function mSize(){ var r=wrap.getBoundingClientRect(); R0.style.setProperty("--mnav-h",Math.max(240,window.innerHeight-r.bottom-12-16)+"px"); R0.style.setProperty("--mnav-top",Math.round(r.bottom+8)+"px"); mFit(); }
+function mOpen(){ mSize(); R0.classList.add("m-open"); scrim.classList.add("is-on"); mbtn.setAttribute("aria-expanded","true"); mbtn.setAttribute("aria-label","Close menu"); R0.style.overflow="hidden"; var f=mroot.querySelector(".mrow"); f&&f.focus({preventScroll:true}); }
+function mClose(){ R0.classList.remove("m-open","m-sub"); scrim.classList.remove("is-on"); mbtn.setAttribute("aria-expanded","false"); mbtn.setAttribute("aria-label","Open menu"); R0.style.overflow=""; mback.tabIndex=-1; }
+function mSub(id){
+  var m=MENUS.filter(function(x){return x.id===id;})[0]; if(!m)return;
+  var h='<div class="mnav__scroll"><div class="mnav__head">'+m.label+'</div><div class="mnav__groups">';
+  m.cols.forEach(function(c){
+    h+='<div class="mgroup">'+(c.h?'<div class="col__title">'+c.h+'</div>':'');
+    c.items.forEach(function(it){ h+='<a class="mlink" href="'+href(it[1])+'" target="_blank" rel="noopener">'+esc(it[0])+'</a>'; });
+    if(c.cta){ h+='<a class="cta" href="'+href(c.cta[1])+'" target="_blank" rel="noopener"><svg class="a-lead" viewBox="0 0 20 20" fill="none" aria-hidden="true">'+ICONS["ui-right"]+'</svg><span>'+c.cta[0]+'</span><svg class="a-trail" viewBox="0 0 20 20" fill="none" aria-hidden="true">'+ICONS["ui-right"]+'</svg></a>'; }
+    h+='</div>';
+  });
+  h+='</div></div>';
+  msub.innerHTML=h; R0.classList.add("m-sub"); mback.tabIndex=0; mFit();
+  setTimeout(function(){ var f=msub.querySelector(".mlink"); f&&f.focus({preventScroll:true}); },320);
+}
+function mBack(){ R0.classList.remove("m-sub"); mback.tabIndex=-1; mFit(); var f=mroot.querySelector(".mrow"); f&&f.focus({preventScroll:true}); }
+mbtn.addEventListener("click",function(){ R0.classList.contains("m-open")?mClose():mOpen(); });
+mroot.addEventListener("click",function(e){ var b=e.target.closest("[data-sub]"); if(b)mSub(b.getAttribute("data-sub")); });
+mback.addEventListener("click",function(e){ e.preventDefault(); e.stopPropagation(); mBack(); });
+scrim.addEventListener("click",function(){ if(R0.classList.contains("m-open"))mClose(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&R0.classList.contains("m-open")){ R0.classList.contains("m-sub")?mBack():(mClose(),mbtn.focus()); } });
+window.addEventListener("resize",function(){ if(window.innerWidth>=1200&&R0.classList.contains("m-open"))mClose(); else if(R0.classList.contains("m-open"))mSize(); });
+window.addEventListener("scroll",function(){ if(R0.classList.contains("m-open"))mSize(); },{passive:true});
+/* Dark nav / Gray nav (mockup switch). Also ?nav=light */
+function setNav(v){
+  var light=v==="light"; R0.classList.toggle("nav-light",light);
+  document.querySelector(".page").setAttribute("data-theme",light?"on-dark":"on-light");
+  document.querySelector(".darkband").setAttribute("data-theme",light?"on-light":"on-dark");
+  [].forEach.call(document.querySelectorAll(".navtoggle button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-nav")===v?"true":"false");});
+  if(window.NAV&&NAV.band&&NAV.start!==undefined)navTick();
+}
+document.querySelector(".navtoggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setNav(b.getAttribute("data-nav"));});
+setNav(/[?&]nav=light/.test(location.search)?"light":"dark");
+/* The phone menu is always dark: the pill switches to its dark look while the phone menu is open */
+function pillDark(){ R0.classList.toggle("pill-dark",R0.classList.contains("m-open")&&window.innerWidth<810); }
+new MutationObserver(pillDark).observe(R0,{attributes:true,attributeFilter:["class"]});
+window.addEventListener("resize",pillDark);
+/* Google ring speeds up from where it is on hover or focus, instead of jumping */
+(function(){
+  function rate(e,r){var b=e.target&&e.target.closest&&e.target.closest(".google");if(!b)return;if(e.relatedTarget&&b.contains(e.relatedTarget))return;
+    var ring=b.querySelector(".google__ring");if(!ring||!ring.getAnimations)return;
+    ring.getAnimations().forEach(function(a){a.updatePlaybackRate?a.updatePlaybackRate(r):(a.playbackRate=r);});}
+  document.addEventListener("mouseover",function(e){rate(e,2);});document.addEventListener("mouseout",function(e){rate(e,1);});
+  document.addEventListener("focusin",function(e){rate(e,2);});document.addEventListener("focusout",function(e){rate(e,1);});
+})();
+/* Fixed nav */
+var NAV={GAP:16,root:document.documentElement,band:document.querySelector(".navband"),fog:document.getElementById("fog"),rails:document.querySelector(".page > .rails"),lastY:window.scrollY};
+function navMeasure(){
+  var R=NAV.root; R.classList.remove("is-stuck"); wrap.style.top=wrap.style.left=wrap.style.width=""; NAV.band.style.height="";
+  var r=wrap.getBoundingClientRect(); NAV.start=r.top+window.scrollY; NAV.left=r.left; NAV.width=r.width; NAV.h=r.height; NAV.bandH=NAV.band.getBoundingClientRect().height;
+  navTick();
+}
+function themeAt(y){var els=document.elementsFromPoint(8,y);for(var i=0;i<els.length;i++){var el=els[i];if(el===NAV.fog||NAV.fog.contains(el)||wrap.contains(el)||el===scrim)continue;var t=el.closest("[data-theme]");return t&&t.getAttribute("data-theme")==="on-dark"?"dark":"light";}return "light";}
+function navTick(){
+  var stuck=window.scrollY+NAV.GAP>=NAV.start, bottom=NAV.GAP*2+NAV.h;
+  NAV.root.classList.toggle("is-stuck",stuck);
+  var y=window.scrollY, dy=NAV.lastY-y; NAV.lastY=y; var lead=dy>0?Math.min(dy*2+4,200):0;
+  if(stuck){
+    wrap.style.top=NAV.GAP+"px"; wrap.style.left=NAV.left+"px"; wrap.style.width=NAV.width+"px"; NAV.band.style.height=NAV.bandH+"px";
+    NAV.fog.style.height=bottom+"px"; NAV.fog.classList.toggle("is-dark",themeAt(bottom+2)==="dark");
+    var rr=NAV.rails.getBoundingClientRect(), cut=bottom-rr.top-lead; NAV.rails.style.clipPath=cut>0?"inset("+cut+"px 0 0 0)":"";
+  } else { wrap.style.top=wrap.style.left=wrap.style.width=""; NAV.band.style.height=""; NAV.rails.style.clipPath=""; }
+}
+var navTicking=false;
+window.addEventListener("scroll",function(){if(!navTicking){navTicking=true;requestAnimationFrame(function(){navTicking=false;navTick();});}},{passive:true});
+window.addEventListener("resize",function(){navMeasure();fit();if(current)place(current);});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){alignCtas();fit();initPill();navMeasure();});} alignCtas();fit();initPill();navMeasure();
 </script>
 </body>
 </html>
