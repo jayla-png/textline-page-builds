@@ -1451,12 +1451,13 @@ body{background:var(--surface-1);color:var(--text-1);font-family:var(--font-body
 .pr-plan__btn--rec{--tl-btn-wipe:var(--secondary-100);--tl-btn-wipe-ink:var(--dark-100)}
 
 /* Make business personal: hovering a point turns its icon tile blue and scales it up a little (Jayla, 2026-12-04) */
-.pr-split__tile{transition:background-color 200ms ease,color 200ms ease,transform 200ms cubic-bezier(.22,1,.36,1)}
-.pr-split__item:hover .pr-split__tile{background:var(--primary-12);color:var(--primary-100);transform:scale(1.12)}
+.pr-split__tile{transition:background-color 200ms ease,color 200ms ease}
+.pr-split__item:hover .pr-split__tile{background:var(--primary-12);color:var(--primary-100)}
 /* the icon carries its own colour, so it is set directly */
-.pr-split__tile .tl-icon{transition:color 200ms ease}
-.pr-split__item:hover .pr-split__tile .tl-icon{color:var(--primary-100)}
-@media (prefers-reduced-motion:reduce){.pr-split__item:hover .pr-split__tile{transform:none}}
+/* only the icon scales, the tile stays its size (Jayla, 2026-12-07; BUILD-NOTES section 16) */
+.pr-split__tile .tl-icon{transition:color 200ms ease,transform 200ms cubic-bezier(.22,1,.36,1)}
+.pr-split__item:hover .pr-split__tile .tl-icon{color:var(--primary-100);transform:scale(1.2)}
+@media (prefers-reduced-motion:reduce){.pr-split__item:hover .pr-split__tile .tl-icon{transform:none}}
 /* full bleed quote photo: keep the page from scrolling sideways */
 .pr-page{overflow-x:clip}
 
