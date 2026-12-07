@@ -10,7 +10,7 @@
 <style>
 /* Tokens: copied from the Core Brand values used in the page builds. Nothing new. */
 :root{
---dark-100:#151515;--dark-80:#151515cc;--dark-40:#15151566;--dark-20:#15151533;--dark-12:#1515151f;--dark-8:#15151514;--dark-4:#1515150a;
+--dark-100:#151515;--dark-90:#151515e6;--dark-80:#151515cc;--dark-60:#15151599;--dark-40:#15151566;--dark-20:#15151533;--dark-12:#1515151f;--dark-8:#15151514;--dark-4:#1515150a;
 --light-100:#cfd0d4;
 --white-100:#ffffff;--white-90:#ffffffe6;--white-60:#ffffff99;--white-50:#ffffff80;--white-40:#ffffff66;--white-20:#ffffff33;--white-12:#ffffff1f;--white-8:#ffffff14;--white-4:#ffffff0a;
 --primary-100:#001eff;--primary-12:#001eff1f;
@@ -266,8 +266,33 @@ html,body{overscroll-behavior-y:none}
 .nav-light:not(.pill-dark) .navbar__back{color:var(--dark-100)}
 /* Gray nav over dark sections: a dark fog band instead of the light one */
 .nav-light .fog.is-dark{background:rgba(21,21,21,.6);border-bottom-color:rgba(255,255,255,.08)}
-/* Dark menus on a dark page: a White/12 edge so the panel reads */
-.nav-light .dd,.nav-light .mnav{box-shadow:var(--elevation-4),inset 0 0 0 1px var(--white-12)}
+/* Gray nav menus (desktop dropdown and tablet panel): Light/100 window, dark text, Azure hovers. The phone menu stays dark. */
+.nav-light .dd{background:var(--light-100)}
+.nav-light .dd .col__title{color:var(--dark-60)}
+.nav-light .dd .mi{color:var(--dark-90)}
+.nav-light .dd .mi:hover,.nav-light .dd .mi:focus-visible{background:var(--primary-12);color:var(--primary-100)}
+.nav-light .dd .divider{background:var(--dark-12)}
+.nav-light .dd .cta,.nav-light .mnav .cta{background:var(--primary-12);color:var(--primary-100)}
+.nav-light .dd .cta::before,.nav-light .mnav .cta::before{background:var(--primary-100)}
+.nav-light .dd .cta:hover,.nav-light .dd .cta:focus-visible,.nav-light .mnav .cta:hover,.nav-light .mnav .cta:focus-visible{color:var(--white-100)}
+.nav-light .dd .mi:focus-visible,.nav-light .dd .cta:focus-visible,.nav-light .mnav .mrow:focus-visible,.nav-light .mnav .mlink:focus-visible,.nav-light .mnav .cta:focus-visible{box-shadow:var(--focus-ring)}
+@media (min-width:810px) and (max-width:1199px){
+  .nav-light .mnav{background:var(--light-100)}
+  .nav-light .mrow{color:var(--dark-100);border-bottom-color:var(--dark-12)}
+  .nav-light .mrow:hover,.nav-light .mrow:focus-visible,.nav-light .mrow.is-current{color:var(--primary-100)}
+  .nav-light .mrow__arrow{color:var(--dark-80)}
+  .nav-light .mrow:hover .mrow__arrow,.nav-light .mrow:focus-visible .mrow__arrow{color:var(--primary-100)}
+  .nav-light .mnav__head{color:var(--dark-100);border-bottom-color:var(--dark-12)}
+  .nav-light .mgroup .col__title{color:var(--dark-60)}
+  .nav-light .mlink{color:var(--dark-90)}
+  .nav-light .mlink:hover,.nav-light .mlink:focus-visible{background:var(--primary-12);color:var(--primary-100)}
+}
+@media (max-width:809px){
+  .nav-light .mnav .cta{background:var(--secondary-12);color:var(--secondary-100)}
+  .nav-light .mnav .cta::before{background:var(--secondary-100)}
+  .nav-light .mnav .cta:hover,.nav-light .mnav .cta:focus-visible{color:var(--dark-100)}
+  .nav-light .mnav .mrow:focus-visible,.nav-light .mnav .mlink:focus-visible,.nav-light .mnav .cta:focus-visible{box-shadow:var(--focus-ring-dark)}
+}
 
 /* Mockup only: Dark nav / Gray nav switch */
 .navtoggle{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.18);font-family:var(--font-body);font-size:12px}
