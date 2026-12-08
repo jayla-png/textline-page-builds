@@ -95,11 +95,11 @@ button{font:inherit}
 .btn--outline-light:hover{border-color:var(--dark-100)}
 
 /* ---- Dropdown shell (one shell, morphs between menus) ---- */
-.dd{position:absolute;top:calc(100% + var(--space-s));left:0;width:0;height:0;z-index:30;border-radius:var(--radius-l);background:var(--dark-100);box-shadow:var(--elevation-4);overflow:hidden;opacity:0;visibility:hidden;transform:translate3d(var(--x,0px),-8px,0);transition:opacity 200ms ease,transform 200ms ease,visibility 0s linear 200ms}
+.dd{position:absolute;top:calc(100% + var(--space-m));left:0;width:0;height:0;z-index:30;border-radius:var(--radius-l);background:var(--dark-100);box-shadow:var(--elevation-4);overflow:hidden;opacity:0;visibility:hidden;transform:translate3d(var(--x,0px),-8px,0);transition:opacity 200ms ease,transform 200ms ease,visibility 0s linear 200ms}
 .dd.is-open{opacity:1;visibility:visible;transform:translate3d(var(--x,0px),0,0);transition:opacity 200ms ease,transform 200ms ease,visibility 0s}
 .morph .dd.is-open.is-ready{transition:opacity 200ms ease,transform 320ms var(--ease),width 320ms var(--ease),height 320ms var(--ease),visibility 0s}
-.panel{position:absolute;top:0;left:0;width:max-content;padding:var(--space-xl);display:flex;flex-direction:column;gap:var(--space-m);opacity:0;pointer-events:none;transition:opacity 180ms ease,transform 260ms var(--ease)}
-.panel.is-active{opacity:1;pointer-events:auto;transform:none!important;transition:opacity 220ms ease 60ms,transform 320ms var(--ease)}
+.panel{position:absolute;top:0;left:0;width:max-content;padding:var(--space-xl);display:flex;flex-direction:column;gap:var(--space-m);opacity:0;pointer-events:none;transition:opacity 100ms ease,transform 260ms var(--ease)}
+.panel.is-active{opacity:1;pointer-events:auto;transform:none!important;transition:opacity 200ms ease 110ms,transform 320ms var(--ease)}
 .panel.from-right{transform:translateX(28px)}
 .panel.from-left{transform:translateX(-28px)}
 
@@ -185,7 +185,7 @@ html,body{overscroll-behavior-y:none}
 .m-open .menubtn span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 .mnav{display:none}
 @media (max-width:1199px){
-  .mnav{display:block;position:absolute;left:0;right:0;top:calc(100% + var(--space-s));height:var(--mnav-fit,var(--mnav-h,70vh));z-index:30;border-radius:var(--radius-l);background:var(--dark-100);box-shadow:var(--elevation-4);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity 220ms ease,transform 260ms var(--ease),visibility 0s linear 260ms}
+  .mnav{display:block;position:absolute;left:0;right:0;top:calc(100% + var(--space-m));height:var(--mnav-fit,var(--mnav-h,70vh));z-index:30;border-radius:var(--radius-l);background:var(--dark-100);box-shadow:var(--elevation-4);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity 220ms ease,transform 260ms var(--ease),visibility 0s linear 260ms}
   .m-open .mnav{opacity:1;visibility:visible;transform:none;transition:opacity 220ms ease,transform 260ms var(--ease),height 320ms var(--ease),visibility 0s}
   .m-open .scrim{display:block}
 }
@@ -265,7 +265,12 @@ html,body{overscroll-behavior-y:none}
 .nav-light:not(.pill-dark) .menubtn span{background:var(--dark-100)}
 .nav-light:not(.pill-dark) .navbar__back{color:var(--dark-100)}
 /* Gray nav over dark sections: a dark fog band instead of the light one */
+/* Gray nav over light sections: a darker fog so the gray pill does not blend into it */
+.nav-light .fog{background:rgba(21,21,21,.45);border-bottom-color:rgba(21,21,21,.12)}
 .nav-light .fog.is-dark{background:rgba(21,21,21,.6);border-bottom-color:rgba(255,255,255,.08)}
+/* Gray nav: grid lines on the band use a see-through black line that reads right over both black and gray sections, so they never switch color while scrolling */
+.nav-light .fog .rails i{background:rgba(0,0,0,.35)}
+.nav-light .fog .rails i+i{background:var(--white-4)}
 /* Gray nav menus (desktop dropdown and tablet panel): Light/100 window, dark text, Azure hovers. The phone menu stays dark. */
 .nav-light .dd{background:var(--light-100)}
 .nav-light .dd .col__title{color:var(--dark-60)}
@@ -534,7 +539,7 @@ function mFit(){
   if(!sc||!sc.lastElementChild)return; var last=sc.lastElementChild, need=last.offsetTop+last.offsetHeight+parseFloat(getComputedStyle(sc).paddingBottom)+(ft&&getComputedStyle(ft).display!=="none"?ft.offsetHeight:0);
   var max=parseFloat(getComputedStyle(R0).getPropertyValue("--mnav-h"))||600; R0.style.setProperty("--mnav-fit",Math.min(need,max)+"px");
 }
-function mSize(){ var r=wrap.getBoundingClientRect(); R0.style.setProperty("--mnav-h",Math.max(240,window.innerHeight-r.bottom-12-16)+"px"); R0.style.setProperty("--mnav-top",Math.round(r.bottom+8)+"px"); mFit(); }
+function mSize(){ var r=wrap.getBoundingClientRect(); R0.style.setProperty("--mnav-h",Math.max(240,window.innerHeight-r.bottom-16-16)+"px"); R0.style.setProperty("--mnav-top",Math.round(r.bottom+8)+"px"); mFit(); }
 function mOpen(){ mSize(); R0.classList.add("m-open"); scrim.classList.add("is-on"); mbtn.setAttribute("aria-expanded","true"); mbtn.setAttribute("aria-label","Close menu"); R0.style.overflow="hidden"; var f=mroot.querySelector(".mrow"); f&&f.focus({preventScroll:true}); }
 function mClose(){ R0.classList.remove("m-open","m-sub"); scrim.classList.remove("is-on"); mbtn.setAttribute("aria-expanded","false"); mbtn.setAttribute("aria-label","Open menu"); R0.style.overflow=""; mback.tabIndex=-1; }
 function mSub(id){
