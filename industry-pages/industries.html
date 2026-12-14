@@ -2381,9 +2381,9 @@ function CTABar(p) {
           actionNode)));
   }
   var image = p.image;
-  var SURF = {light: "var(--light-100)", dark: "var(--dark-100)", white: "var(--white-100)", blue: "var(--primary-100)"};
+  var SURF = {light: "var(--light-100)", dark: "var(--dark-100)", white: "var(--white-100)", blue: "var(--primary-100)", panel: "var(--panel-default)"};
   var bridgeGrad = "linear-gradient(to bottom, " + (SURF[p.above] || SURF.light) + " 50%, " + (SURF[p.below] || SURF.light) + " 50%)";
-  var STROKE = {light: "var(--dark-12)", white: "var(--dark-12)", dark: "var(--white-30)", blue: "var(--white-30)"};
+  var STROKE = {light: "var(--dark-12)", white: "var(--dark-12)", dark: "var(--white-30)", blue: "var(--white-30)", panel: "var(--dark-12)"};
   var bridge = (p.above || p.below) ? {background: bridgeGrad, borderImage: bridgeGrad + " fill 0 / 0 / 0 100vmax", "--cta-stroke-top": STROKE[p.above] || STROKE.light, "--cta-stroke-bottom": STROKE[p.below] || STROKE.light} : undefined;
   return h("section", {className: cx("tl-ctabar", "tl-ctabar--" + color, bridge && "tl-ctabar--split", p.className), id: p.id, style: bridge},
     color === "ripple" ? (image ? h("div", {className: "tl-ctabar__bg", "aria-hidden": "true", style: {backgroundImage: "url(" + image + ")"}}) : h(LiveShader, {tone: "azure", className: "tl-ctabar__shader"})) : null,
@@ -16654,7 +16654,7 @@ var RES_FALLBACK = ["note", "message-2", "lightbulb", "book", "check", "send", "
 function resIcon(t, i) { for (var k = 0; k < RES_ICONS.length; k++) if (RES_ICONS[k][0].test(t)) return RES_ICONS[k][1]; return RES_FALLBACK[i % RES_FALLBACK.length]; }
 function ResourceLink(p) {
   return h("div", { className: "tl-featuregrid__cell" },
-    h("a", { className: "tl-featurecard tl-featurecard--on-dark ar-card", href: p.href || "#" },
+    h("a", { className: "tl-featurecard ar-card" + (p.light ? "" : " tl-featurecard--on-dark"), href: p.href || "#" },
       h("span", { className: "tl-featurecard__tile", "aria-hidden": "true" }, h(D.Icon, { name: p.icon, size: 20, className: "tl-featurecard__icon" })),
       h("span", { className: "tl-featurecard__title heading-s" }, p.children),
       h("span", { className: "ar-card__arrow", "aria-hidden": "true" }, h(D.Icon, { name: "ui-right", size: 20 }))));
@@ -16729,8 +16729,14 @@ function IndustryPage(p) {
         return { numeral: h(FitNum, null, s.numeral), color: c, texture: STAT_TEX[c], title: "", body: h(React.Fragment, null, segs(s.body)), source: s.source ? "— " + s.source : "" }; }) }));
   }
   /* Mid page CTA: only when the doc has its copy. Lime card, no shader (one shader CTA per page). */
-  if (d.stats && d.stats.cta && d.stats.cta.title) add("06b Mid page CTA", h(D.CTABar, { color: "green", title: d.stats.cta.title,
-    body: d.stats.cta.sub || "", action: { label: d.stats.cta.button || "Create a Free Account", type: "secondary" }, above: "light", below: "light" }));
+  /* Mid page CTA on every page with stats (Fire and Spark, 2026-12-14). No doc has its copy yet, so the headline and line come from
+     the Platform Solutions green CTA bar until Fire and Spark writes industry ones. A doc's own CTA copy wins when it exists. */
+  if (has(d.stats) && d.stats.items.length) {
+    var mc = d.stats.cta || {}, midBelowDark = !has(d.features) && has(d.examples) && !!(d.examples.bubbles && d.examples.bubbles.length);
+    add("06b Mid page CTA", h(D.CTABar, { className: "ind-midcta", color: "green", title: mc.title || "Take it out for a spin",
+      body: mc.title ? (mc.sub || "") : "Create a free Textline account. No credit card required.",
+      action: { label: mc.button || "Create a Free Account", type: "secondary" }, above: "panel", below: midBelowDark ? "dark" : "light" }));
+  }
 
   /* 7 Features, 8 Examples */
   if (has(d.features)) add("07 Features", h(RichSection, { sec: d.features }));
@@ -16759,11 +16765,6 @@ function IndustryPage(p) {
     h(D.FAQ, { className: "ind-faq", title: d.faq.h2, defaultOpen: 0, action: null,
       items: d.faq.items.map(function (it) { return { question: it.h3, answer: paras(it.body) }; }) }) :
     h(RichSection, { sec: d.faq }));
-  if (has(d.resources) && d.resources.items.length) add("14 Resources", h(D.SectionLayout, { color: "dark", header: { title: d.resources.h2 } },
-    h("div", { className: "tl-featuregrid ar-grid", "data-theme": "on-dark" },
-      h("div", { className: "tl-featuregrid__panel tl-featuregrid__panel--c2" },
-        d.resources.items.map(function (r, i) { var href = (r.filter(function (s) { return s.href; })[0] || {}).href;
-          return h(ResourceLink, { key: i, icon: resIcon(plain(r), i), href: href }, segs(r.map(function (s) { return s.href ? s.a : s; }))); })))));
 
   /* 10 Integrations + 12 Final CTA share one shader (moved together so the wall touches the CTA) */
   var ig = has(d.integrations) ? h(window.IntegWall, { key: "iw", noShader: true, title: d.integrations.h2,
@@ -16774,6 +16775,12 @@ function IndustryPage(p) {
       action: d.final.cta ? { label: d.final.cta.label, type: "white" } : null,
       note: d.final.note || "", support: d.final.trust && d.final.trust.length ? h(TrustBadges, { list: d.final.trust }) : null, image: null })) : null;
   if (ig || fc) add("10 Integrations + 12 Final CTA", h(ShaderSpan, null, ig, fc));
+  /* 14 Resources sits last, right above the footer (Fire and Spark, 2026-12-14) */
+  if (has(d.resources) && d.resources.items.length) add("14 Resources", h(D.SectionLayout, { color: "light", className: "ind-res", header: { title: d.resources.h2 } },
+    h("div", { className: "tl-featuregrid ar-grid", "data-theme": "on-light" },
+      h("div", { className: "tl-featuregrid__panel tl-featuregrid__panel--c2" },
+        d.resources.items.map(function (r, i) { var href = (r.filter(function (s) { return s.href; })[0] || {}).href;
+          return h(ResourceLink, { key: i, light: true, icon: resIcon(plain(r), i), href: href }, segs(r.map(function (s) { return s.href ? s.a : s; }))); })))));
 
   add("Footer", h(D.Footer, null));
   return h("div", { className: "ps-page ind-page" }, out);
@@ -16853,6 +16860,9 @@ ReactDOM.createRoot(document.getElementById("app")).render(h(App));
   .ind-hero .ind-hl{color:var(--text-accent)}
   /* Final CTA with more than one doc paragraph: each paragraph on its own line (the DS body is a single <p>) */
   .ind-cta-para{display:block}
+  /* Resources on gray (Fire and Spark, 2026-12-14): DS light cards, blue arrow and blue tile on hover (blue on gray rule) */
+  .ind-res .ar-card__arrow{color:var(--primary-100)}
+  .ind-res .ar-card:hover .tl-featurecard__tile,.ind-res .ar-card:focus-visible .tl-featurecard__tile{background:var(--primary-12);color:var(--primary-100)}
   .ind-cta-para+.ind-cta-para{margin-top:var(--space-s)}
   /* Header graphic: no box, not clipped. About 12% smaller than the Figma slot art (614px), centered (Jayla, 2026-12-14) */
   .ind-hero .tl-hero__art{background:none;border-radius:0;overflow:visible;display:flex;align-items:center;justify-content:center}
