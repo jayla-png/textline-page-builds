@@ -2019,7 +2019,7 @@ var TL_HERO_HEADER = {
 function HeroSplit(p) {
   p = p || {};
   var header = Object.assign({}, TL_HERO_HEADER, p.header || {});
-  return h("section", {className: cx("tl-hero", "tl-hero--split", p.className), "data-theme": "on-light"},
+  return h("section", {className: cx("tl-hero", "tl-hero--split", p.className), "data-theme": p.theme || "on-light"},
     tlHeroGrid(),
     tlHeroNav(p),
     h("div", {className: "tl-hero__content"},
@@ -3469,14 +3469,38 @@ var PAGES = [
   ["franchises", "Franchises", "Franchise Texting"], ["government", "Government", "Government"],
   ["healthcare", "Healthcare", "Healthcare"], ["higher-education", "Higher Education", "Higher Education"],
   ["home-services", "Home Services", "Home services"], ["hotels", "Hotels", "Hotel"],
-  ["information-technology", "Information Technology", "Informational Technology"], ["insurance", "Insurance", "Insurance"],
+  ["information-technology", "Information Technology", "Information Technology"], ["insurance", "Insurance", "Insurance"],
   ["lawyer", "Lawyer", "Lawyer"], ["marketing-agencies", "Marketing Agencies", "Marketing agencies"],
   ["mid-market-businesses", "Mid-Market Businesses", "Midmarket businesses"], ["property-management", "Property Management", "Property Management"],
   ["radio-stations", "Radio Stations", "Radio stations"], ["real-estate", "Real Estate", "Real estate"],
   ["recruiting", "Recruiting", "Recruiting"], ["restaurants", "Restaurants", "Restaurants"],
-  ["retail", "Retail", "Retail"], ["saas", "SaaS", "Saas"], ["salon", "Salon", "Salon"],
+  ["retail", "Retail", "Retail"], ["saas", "SaaS", "SaaS"], ["salon", "Salon", "Salon"],
   ["schools", "Schools", "School"], ["small-businesses", "Small Businesses", "Small businesses"]
-].map(function (r) { return { slug: r[0], name: r[1], img: "Header Graphics/optimized/" + r[2] + ".webp" }; });
+].map(function (r) { return { slug: r[0], name: r[1], img: "Header Graphics/New/optimized/" + r[2] + ".webp" }; });
+
+/* Hero tone per page, matching the header graphic background (Figma 3038:7720). Pages not listed stay gray. */
+var HERO_TONE = {
+  "banking-and-finance": "blue", "car-dealerships": "blue", "enterprise": "blue", "government": "blue", "healthcare": "blue",
+  "home-services": "blue", "real-estate": "blue", "retail": "blue", "schools": "blue",
+  "b2b-sms-marketing": "dark", "churches": "dark", "construction": "dark", "dental": "dark", "emergency-services": "dark",
+  "information-technology": "dark", "insurance": "dark", "property-management": "dark", "recruiting": "dark", "saas": "dark"
+};
+/* Industry name highlighted in the H1: blue on gray, lime on blue and black (Figma 3038:7720) */
+var HERO_HL = {
+  "b2b-sms-marketing": "B2B", "banking-and-finance": "Finance", "car-dealerships": "car dealerships", "churches": "Church",
+  "construction": "Construction", "dental": "Dental", "dispatch-and-logistics": "Dispatch and logistics", "ecommerce": "ecommerce",
+  "emergency-services": "emergency services", "enterprise": "Enterprise", "franchises": "franchise texting", "government": "Government",
+  "healthcare": "healthcare", "higher-education": "higher education", "home-services": "home services", "hotels": "Hotel",
+  "information-technology": "information technology", "insurance": "insurance companies", "lawyer": "lawyers and law firms",
+  "marketing-agencies": "marketing agencies", "mid-market-businesses": "midmarket businesses", "property-management": "property management",
+  "radio-stations": "radio stations", "real-estate": "Real estate", "recruiting": "recruiting", "restaurants": "restaurants",
+  "retail": "retail", "saas": "SaaS", "salon": "Salon", "schools": "School", "small-businesses": "small businesses"
+};
+function heroTitle(slug, text) {
+  var w = HERO_HL[slug], i = w ? text.toLowerCase().indexOf(w.toLowerCase()) : -1;
+  if (i < 0) return text;
+  return h(React.Fragment, null, text.slice(0, i), h("span", { className: "ind-hl" }, text.slice(i, i + w.length)), text.slice(i + w.length));
+}
 
 var PAGES_DATA = {
  "b2b-sms-marketing": {
@@ -5637,7 +5661,7 @@ var PAGES_DATA = {
      "source": "G2"
     },
     {
-     "quote": "\"Texline is easy to use, and has quickly become one of our primary day-to-day communication methods. We love the option to collaborate as an office, transfer messages, and whisper additional details. The announcement feature helps keep us on track with reminding our clients and staff of different deadlines and events.\"",
+     "quote": "\"Textline is easy to use, and has quickly become one of our primary day-to-day communication methods. We love the option to collaborate as an office, transfer messages, and whisper additional details. The announcement feature helps keep us on track with reminding our clients and staff of different deadlines and events.\"",
      "name": "Carolann G.",
      "source": "G2"
     }
@@ -7684,7 +7708,7 @@ var PAGES_DATA = {
          "All-encompassing ",
          {
           "a": "compliance hub",
-          "href": "https://textline.webflow.io/security-and-compliance-portal"
+          "href": "https://www.textline.com/security-and-compliance-portal"
          },
          " and ",
          {
@@ -14981,7 +15005,7 @@ var PAGES_DATA = {
          "Transferring allows you to ",
          {
           "a": "hand off a conversation",
-          "href": "https://textline.webflow.io/features/conversation-management"
+          "href": "https://www.textline.com/features/conversation-management"
          },
          " to the right team member. For example, if a lead texts in, you can transfer that thread to a sales representative."
         ],
@@ -14989,7 +15013,7 @@ var PAGES_DATA = {
          "Claiming ",
          {
           "a": "notifies your teammates",
-          "href": "https://textline.webflow.io/features/conversation-management"
+          "href": "https://www.textline.com/features/conversation-management"
          },
          " that you’re handling a particular inbound text message."
         ],
@@ -14997,7 +15021,7 @@ var PAGES_DATA = {
          "Whispers let you communicate with team members in the Textline application. ",
          {
           "a": "Whispers are private internal notes",
-          "href": "https://textline.webflow.io/features/whispers"
+          "href": "https://www.textline.com/features/whispers"
          },
          " that only your team sees. Use these to confirm information, ask questions, or provide needed context."
         ]
@@ -15055,13 +15079,13 @@ var PAGES_DATA = {
         [
          {
           "a": "Customer service",
-          "href": "https://textline.webflow.io/support"
+          "href": "https://www.textline.com/support"
          }
         ],
         [
          {
           "a": "Sales outreach and follow-ups",
-          "href": "https://textline.webflow.io/sales"
+          "href": "https://www.textline.com/sales"
          }
         ],
         [
@@ -15073,13 +15097,13 @@ var PAGES_DATA = {
         [
          {
           "a": "Marketing new features or products",
-          "href": "https://textline.webflow.io/marketing"
+          "href": "https://www.textline.com/marketing"
          }
         ],
         [
          {
           "a": "Internal communication",
-          "href": "https://textline.webflow.io/operations"
+          "href": "https://www.textline.com/operations"
          }
         ]
        ]
@@ -16684,10 +16708,11 @@ function IndustryPage(p) {
   };
 
   /* 1 Hero + logo bar (logo bar label is the sitewide one, pending Fire and Spark) */
-  add("01 Hero", h(D.HeroSplit, { className: "ind-hero", art: pg.img, showNav: false,
-    header: { eyebrow: "", title: d.hero.h1, titleAs: "h1", body: h("p", null, segs(d.hero.sub)),
-      actions: [d.hero.cta && { label: d.hero.cta.label, type: "primary" }, d.hero.cta2 && { label: d.hero.cta2.label, type: "outline-dark" }].filter(Boolean) } }));
-  add("01b Logo bar", h(D.LogoBar, { label: "Trusted by thousands of businesses", linkLabel: "Meet our customers",
+  var tone = HERO_TONE[pg.slug], onDark = !!tone;
+  add("01 Hero", h(D.HeroSplit, { className: "ind-hero" + (tone ? " ind-hero--" + tone : ""), theme: onDark ? "on-dark" : "on-light", art: pg.img, showNav: false,
+      header: { eyebrow: "", title: heroTitle(pg.slug, d.hero.h1), titleAs: "h1", body: h("p", null, segs(d.hero.sub)),
+        actions: [d.hero.cta && { label: d.hero.cta.label, type: onDark ? "white" : "primary" }, d.hero.cta2 && { label: d.hero.cta2.label, type: onDark ? "outline-light" : "outline-dark" }].filter(Boolean) } }));
+  add("01b Logo bar", h(D.LogoBar, { label: "Trusted by thousands of businesses", linkLabel: "Meet our customers", linkHref: "https://www.textline.com/customers",
     logos: ["live-nation", "lyft", "jobber", "cityblock", "tuft-and-needle", "penske", "farmers", "stuart-weitzman"] }));
 
   /* 2 to 5 rich text */
@@ -16745,7 +16770,7 @@ function IndustryPage(p) {
       subtitle: d.integrations.body.length ? h(React.Fragment, null, d.integrations.body.map(function (b, i) { return h(React.Fragment, { key: i }, segs(b)); })) : null,
       buttonLabel: d.integrations.link ? d.integrations.link.label : null, buttonHref: d.integrations.link ? d.integrations.link.href : undefined }) : null;
   var fc = has(d.final) ? h("div", { key: "fc", "data-shader-seam": "" }, h(D.CTAClosing, { eyebrow: "", title: d.final.h2,
-      body: d.final.body.length ? h(React.Fragment, null, d.final.body.map(function (b, i) { return h(React.Fragment, { key: i }, segs(b)); })) : null,
+      body: d.final.body.length ? h(React.Fragment, null, d.final.body.map(function (b, i) { return h("span", { key: i, className: "ind-cta-para" }, segs(b)); })) : null,
       action: d.final.cta ? { label: d.final.cta.label, type: "white" } : null,
       note: d.final.note || "", support: d.final.trust && d.final.trust.length ? h(TrustBadges, { list: d.final.trust }) : null, image: null })) : null;
   if (ig || fc) add("10 Integrations + 12 Final CTA", h(ShaderSpan, null, ig, fc));
@@ -16756,13 +16781,29 @@ function IndustryPage(p) {
 
 /* Condensed top nav (Top Navigation/textline-nav-condensed.html), mounted once so it survives page switches.
    Industries is the current menu on every industry page. */
-function NavBand() {
-  var ref = React.useRef(null);
+function NavBand(p) {
+  var ref = React.useRef(null), tone = p && p.tone;
   React.useEffect(function () {
     function go() { if (window.TextlineNav && ref.current) window.TextlineNav.mount(ref.current, { page: "industries", light: false }); }
     if (window.TextlineNav) go(); else window.addEventListener("load", go);
   }, []);
-  return h("div", { className: "tlnc-host", ref: ref, "data-theme": "on-light" });
+  /* Blue and black heroes: the band takes the hero color and the nav switches to its gray (light) look */
+  React.useEffect(function () {
+    function set() {
+      var sr = ref.current && ref.current.shadowRoot, r = sr && sr.querySelector(".tlnc");
+      if (!r) return false;
+      if (!sr.getElementById("ind-tone-style")) {
+        /* Rails over the colored band use the same grid line colors as the hero below, so the lines run straight through */
+        var st = document.createElement("style"); st.id = "ind-tone-style";
+        st.textContent = ".ind-tone .page > .rails i{background:rgba(21,21,21,.12)}.ind-tone .page > .rails i+i{background:rgba(255,255,255,.2)}";
+        sr.appendChild(st);
+      }
+      r.classList.toggle("nav-light", !!tone); r.classList.toggle("ind-tone", !!tone);
+      return true;
+    }
+    if (!set()) { var n = 0, t = setInterval(function () { if (set() || ++n > 50) clearInterval(t); }, 100); return function () { clearInterval(t); }; }
+  }, [tone]);
+  return h("div", { className: "tlnc-host ind-band--" + (tone || "gray"), ref: ref, "data-theme": tone ? "on-dark" : "on-light" });
 }
 
 function Stub(p) { return h("div", { className: "ind-stub" }, p.page.name + ": not built yet"); }
@@ -16786,7 +16827,7 @@ function App() {
       h("span", { className: "ps-bar__status" },
         h("span", { className: "ps-bar__dot" + (PAGES_DATA[pg.slug] ? " is-built" : "") }),
         PAGES_DATA[pg.slug] ? "Copy: Fire and Spark doc" : "Not built")),
-    h(NavBand, null),
+    h(NavBand, { tone: HERO_TONE[pg.slug] }),
     PAGES_DATA[pg.slug] ? h(IndustryPage, { key: slug, data: PAGES_DATA[pg.slug], page: pg }) : h(Stub, { key: slug, page: pg }));
 }
 ReactDOM.createRoot(document.getElementById("app")).render(h(App));
@@ -16801,6 +16842,22 @@ ReactDOM.createRoot(document.getElementById("app")).render(h(App));
    ========================================================================== */
 /* Hero art: industry header graphic, sits right on the page (no box), per BUILD-NOTES 18 */
 .ind-hero .tl-hero__img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+  /* Hero tone matches the header graphic: Primary blue or #2C2C2C (the approved graphic black; no token yet), full bleed.
+     Text is on-dark (white, lime accent), button 1 white. The nav band above takes the same color. */
+  /* Gray heroes use Panel/Hover (#E4E4E7), the Figma header color and the gray graphic background, so the graphic has no visible square */
+  .ind-hero:not(.ind-hero--blue):not(.ind-hero--dark),.ind-band--gray{background:var(--panel-hover);border-image:linear-gradient(var(--panel-hover),var(--panel-hover)) fill 0 / 0 / 0 100vmax}
+  .ind-hero--blue,.ind-band--blue{background:var(--primary-100)}
+  .ind-hero--dark,.ind-band--dark{background:#2c2c2c}
+  .ind-hero--blue{border-image:linear-gradient(var(--primary-100),var(--primary-100)) fill 0 / 0 / 0 100vmax}
+  .ind-hero--dark{border-image:linear-gradient(#2c2c2c,#2c2c2c) fill 0 / 0 / 0 100vmax}
+  .ind-hero .ind-hl{color:var(--text-accent)}
+  /* Final CTA with more than one doc paragraph: each paragraph on its own line (the DS body is a single <p>) */
+  .ind-cta-para{display:block}
+  .ind-cta-para+.ind-cta-para{margin-top:var(--space-s)}
+  /* Header graphic: no box, not clipped. About 12% smaller than the Figma slot art (614px), centered (Jayla, 2026-12-14) */
+  .ind-hero .tl-hero__art{background:none;border-radius:0;overflow:visible;display:flex;align-items:center;justify-content:center}
+  /* Centered both ways, so it shrinks toward the middle when the art box narrows (not toward the top) */
+  .ind-hero .tl-hero__art .tl-hero__img{flex:none;width:96%;max-width:none;height:auto;max-height:none;aspect-ratio:1/1;margin:0}
 
 /* Rich text sections (Problems, Use cases, How it works, Benefits, Features, Compliance):
    the Longform panel, H3 items with dividers, links in running copy use the sitewide link style */
