@@ -3682,6 +3682,10 @@ window.IntegWall = IntegrationsWall;
   .ix-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.ix-tabs,.ix-tab,.ix-tabs__pill.is-ready,.ig-intcard__logo{transition:none}}
+
+/* Dots stop at the card edge (Jayla, 2026-12-15): the bottom row no longer runs into the inset shadow
+   on the face's bottom edge. Same fix on the related cards in integrations.html. */
+.ixk__dots{clip-path:inset(0 0 6px 0)}
 </style>
 <script>
 var h = React.createElement, D = window.TextlineDS;
