@@ -135,6 +135,14 @@ button{font:inherit}
 .cta:hover .a-trail,.cta:focus-visible .a-trail{margin-left:0}
 .cta:hover .a-trail,.cta:focus-visible .a-trail{width:0;opacity:0}
 .ctaslot{min-width:0}
+/* View all as the last link in a list: Lime, same hover fill as the other links.
+   Text link hover: the arrow appears on the left, the text shifts right, the end arrow goes away. */
+.mi--all,.mlink.mlink--all{display:flex;align-items:center;gap:0;color:var(--secondary-100)}
+.mi--all svg,.mlink--all svg{display:block;width:16px;height:16px;flex:none;transform:translateY(-1px);transition:width 250ms ease,opacity 200ms ease,margin 250ms ease}
+.mi--all .a-lead,.mlink--all .a-lead{width:0;opacity:0;margin-right:0}
+.mi--all .a-trail,.mlink--all .a-trail{margin-left:var(--space-2xs)}
+.mi--all:hover .a-lead,.mi--all:focus-visible .a-lead,.mlink--all:hover .a-lead,.mlink--all:focus-visible .a-lead{width:16px;opacity:1;margin-right:var(--space-2xs)}
+.mi--all:hover .a-trail,.mi--all:focus-visible .a-trail,.mlink--all:hover .a-trail,.mlink--all:focus-visible .a-trail{width:0;opacity:0;margin-left:0}
 
 /* ---- Page body placeholder, dims behind an open menu (Textedly pattern) ---- */
 .body{position:relative;z-index:1;padding:var(--space-2xl) var(--gutter) 160px}
@@ -276,6 +284,7 @@ html,body{overscroll-behavior-y:none}
 .nav-light .dd .col__title{color:var(--dark-60)}
 .nav-light .dd .mi{color:var(--dark-90)}
 .nav-light .dd .mi:hover,.nav-light .dd .mi:focus-visible{background:var(--primary-12);color:var(--primary-100)}
+.nav-light .dd .mi--all{color:var(--primary-100)}
 .nav-light .dd .divider{background:var(--dark-12)}
 .nav-light .dd .cta,.nav-light .mnav .cta{background:var(--primary-12);color:var(--primary-100)}
 .nav-light .dd .cta::before,.nav-light .mnav .cta::before{background:var(--primary-100)}
@@ -291,6 +300,7 @@ html,body{overscroll-behavior-y:none}
   .nav-light .mgroup .col__title{color:var(--dark-60)}
   .nav-light .mlink{color:var(--dark-90)}
   .nav-light .mlink:hover,.nav-light .mlink:focus-visible{background:var(--primary-12);color:var(--primary-100)}
+  .nav-light .mlink.mlink--all{color:var(--primary-100)}
 }
 @media (max-width:809px){
   .nav-light .mnav .cta{background:var(--secondary-12);color:var(--secondary-100)}
@@ -403,23 +413,18 @@ MENUS.forEach(function(m,idx){
 
   var p=document.createElement("div");
   p.className="panel"+(m.icons?" panel--icons":"");p.id="p-"+m.id;p.setAttribute("aria-labelledby","t-"+m.id);
-  var html='<div class="cols">', hasCta=false;
+  var html='<div class="cols">';
   m.cols.forEach(function(c){
-    if(c.cta)hasCta=true;
-    html+='<div class="col'+(c.grid?' col--grid':'')+'">'+(c.h?'<div class="col__title">'+c.h+'</div>':'');
+    /* View all is just the last item in its column: same row as the links, Lime with an arrow */
+    var arw=function(k){return '<svg class="'+k+'" viewBox="0 0 20 20" fill="none" aria-hidden="true">'+ICONS["ui-right"]+'</svg>';};
+    var all=c.cta?'<a class="mi mi--all" href="'+href(c.cta[1])+'" target="_blank" rel="noopener">'+arw("a-lead")+'<span>'+c.cta[0]+'</span>'+arw("a-trail")+'</a>':'';
+    html+='<div class="col">'+(c.h?'<div class="col__title">'+c.h+'</div>':'')+(c.grid?'<div class="col--grid">':'');
     c.items.forEach(function(it){
       html+='<a class="mi" href="'+href(it[1])+'" target="_blank" rel="noopener">'+(it[2]?'<span class="mi__tile">'+svg(it[2])+'</span>':'')+'<span>'+esc(it[0])+'</span></a>';
     });
-    html+='</div>';
+    html+=(c.grid?'</div>':'')+all+'</div>';
   });
   html+='</div>';
-  if(hasCta){
-    html+='<div class="divider"></div><div class="ctarow" style="grid-template-columns:'+m.cols.map(function(){return "1fr";}).join(" ")+'">';
-    m.cols.forEach(function(c){
-      html+='<div class="ctaslot">'+(c.cta?'<a class="cta" href="'+href(c.cta[1])+'"'+(c.cta[1]==="#"?' title="Destination page still needed"':' target="_blank" rel="noopener"')+'><span class="a-lead">'+svg("ui-right")+'</span><span>'+c.cta[0]+'</span><span class="a-trail">'+svg("ui-right")+'</span></a>':'')+'</div>';
-    });
-    html+='</div>';
-  }
   p.innerHTML=html;
   // Keep CTA columns aligned with the menu columns above them
   dd.appendChild(p);panels[m.id]=p;
@@ -548,7 +553,7 @@ function mSub(id){
   m.cols.forEach(function(c){
     h+='<div class="mgroup">'+(c.h?'<div class="col__title">'+c.h+'</div>':'');
     c.items.forEach(function(it){ h+='<a class="mlink" href="'+href(it[1])+'" target="_blank" rel="noopener">'+esc(it[0])+'</a>'; });
-    if(c.cta){ h+='<a class="cta" href="'+href(c.cta[1])+'" target="_blank" rel="noopener"><svg class="a-lead" viewBox="0 0 20 20" fill="none" aria-hidden="true">'+ICONS["ui-right"]+'</svg><span>'+c.cta[0]+'</span><svg class="a-trail" viewBox="0 0 20 20" fill="none" aria-hidden="true">'+ICONS["ui-right"]+'</svg></a>'; }
+    if(c.cta){ h+='<a class="mlink mlink--all" href="'+href(c.cta[1])+'" target="_blank" rel="noopener"><svg class="a-lead" viewBox="0 0 20 20" fill="none" aria-hidden="true">'+ICONS["ui-right"]+'</svg><span>'+c.cta[0]+'</span><svg class="a-trail" viewBox="0 0 20 20" fill="none" aria-hidden="true">'+ICONS["ui-right"]+'</svg></a>'; }
     h+='</div>';
   });
   h+='</div></div>';
