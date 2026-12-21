@@ -4281,6 +4281,9 @@ a.bl-hero__cat:hover{text-decoration:underline}
 .lg-prose h2{margin:0 0 var(--space-s);font-family:var(--font-display);font-weight:500;font-size:22px;line-height:1.25;letter-spacing:0;color:var(--text-1)}
 .lg-prose > section:first-child > p:first-child{font-size:18px;color:var(--text-1)}
 .lg-side__group + .lg-side__group{margin-top:var(--space-2xl)}
+/* Sidebar pins 24px below the fixed nav (16 gap + nav + 16 gap = about 96). --lg-bar is the review bar, prototype only. */
+.lg-page .bl-side{top:calc(var(--lg-bar,0px) + 120px);max-height:calc(100vh - var(--lg-bar,0px) - 144px)}
+@media (max-width:1199px){.lg-page .bl-side{top:auto;max-height:none}}
 .bl-toc__item.is-current{border-left-color:var(--text-1)}
 .bl-toc__item.is-current .bl-toc__link{color:var(--text-1);font-weight:500}
 @media (max-width:1199px){.lg-hero__inner{padding-left:calc(var(--layout-rail) + 40px);padding-right:calc(var(--layout-rail) + 40px)}.lg-hero__title{font-size:44px}}
@@ -4995,6 +4998,7 @@ var LEGAL_BODY = [
     h("p", null, "Submit your findings ", h("a", { href: "https://client.inspectiv.com/vdp/inunity", target: "_blank", rel: "noopener" }, "through Inspectiv,"), " and our security team will respond promptly."))
 ];
 function LegalPage() {
+  R.useEffect(function () { function f() { var b = document.querySelector(".ps-bar"); document.documentElement.style.setProperty("--lg-bar", (b ? b.getBoundingClientRect().height : 0) + "px"); } f(); window.addEventListener("resize", f); return function () { window.removeEventListener("resize", f); }; }, []);
   return h("div", { className: "ps-page bl-wrap sc-page lg-page" },
     h("div", { "data-fig": "01 Hero, gray band, black text" }, h("section", { className: "lg-hero" },
       h(D.ExposedGrid, { surface: "canvas" }),
@@ -5342,6 +5346,6 @@ ROOT._remeasure=navMeasure;
 <!-- ===== /Textline top nav ===== -->
 <style id="tl-nav-stack">
 /* The fixed nav lives inside the hero. Heroes that make their own layer (isolation or z-index) are lifted above the rest of the page so cards never scroll over the nav or its menus. */
-.sa-hero,.pr-hero,.ix-wrap .ix-top,.bl-top__nav,.tl-hero__nav{z-index:60}
+.sa-hero,.pr-hero,.ix-wrap .ix-top,.bl-top__nav,.tl-hero__nav,.lg-hero{z-index:60}
 </style>
 </body></html>
