@@ -570,7 +570,7 @@ window.addEventListener("resize",function(){ if(window.innerWidth>=1200&&R0.clas
 window.addEventListener("scroll",function(){ if(R0.classList.contains("m-open"))mSize(); },{passive:true});
 /* Dark nav / Gray nav (mockup switch). Also ?nav=light */
 function setNav(v){
-  var light=v==="light"; R0.classList.toggle("nav-light",light);
+  var light=v==="light"; R0.classList.toggle("nav-light",light); NAV_START_LIGHT=light; if(window.NAV)NAV.switchY=undefined;
   document.querySelector(".page").setAttribute("data-theme",light?"on-dark":"on-light");
   document.body.setAttribute("data-theme",light?"on-dark":"on-light");
   document.querySelector(".darkband").setAttribute("data-theme",light?"on-light":"on-dark");
@@ -599,9 +599,20 @@ function navMeasure(){
   navTick();
 }
 function themeAt(y){var els=document.elementsFromPoint(8,y);for(var i=0;i<els.length;i++){var el=els[i];if(el===NAV.fog||NAV.fog.contains(el)||wrap.contains(el)||el===scrim)continue;var t=el.closest("[data-theme]");return t&&t.getAttribute("data-theme")==="on-dark"?"dark":"light";}return "light";}
+/* Gray nav start: a page that starts with the gray nav (dark header) keeps it only while the dark header is under it.
+   It switches to the dark nav once, when the first light section reaches the band, together with the fog, and stays dark further down
+   the page, even over later dark sections, so it never flickers. Scrolling back above that point brings the gray nav back. */
+var NAV_START_LIGHT; /* set by setNav, which runs earlier */
+function navColor(stuck){
+  if(!NAV_START_LIGHT)return;
+  var y=window.scrollY;
+  if(stuck&&(NAV.switchY===undefined||y<NAV.switchY)&&themeAt(NAV.GAP*2+NAV.h+2)==="light")NAV.switchY=y;
+  var light=NAV.switchY===undefined||y<NAV.switchY;
+  if(R0.classList.contains("nav-light")!==light)R0.classList.toggle("nav-light",light);
+}
 function navTick(){
   var stuck=window.scrollY+NAV.GAP>=NAV.start, bottom=NAV.GAP*2+NAV.h;
-  NAV.root.classList.toggle("is-stuck",stuck);
+  NAV.root.classList.toggle("is-stuck",stuck); navColor(stuck);
   var y=window.scrollY, dy=NAV.lastY-y; NAV.lastY=y; var lead=dy>0?Math.min(dy*2+4,200):0;
   if(stuck){
     wrap.style.top=NAV.GAP+"px"; wrap.style.left=NAV.left+"px"; wrap.style.width=NAV.width+"px"; NAV.band.style.height=NAV.bandH+"px";

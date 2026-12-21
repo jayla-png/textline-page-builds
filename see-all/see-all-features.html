@@ -1731,6 +1731,7 @@ function Nav(p){
     function go(){ if (window.TextlineNav && ref.current) window.TextlineNav.mount(ref.current, {page: window.TL_NAV_PAGE || "", light: color === "light"}); }
     if (window.TextlineNav) go(); else window.addEventListener("load", go);
   }, []);
+  window.React.useEffect(function(){ if (ref.current && ref.current.tlncSetStart) ref.current.tlncSetStart(color === "light"); }, [color]);
   return h("div", {className: cx("tlnc-host", p.className), ref: ref, "data-theme": color === "light" ? "on-dark" : "on-light"});
 }
 EXPORTS.Nav = Nav;
@@ -3790,6 +3791,7 @@ _win.addEventListener("resize",function(){ if(window.innerWidth>=1200&&R0.classL
 _win.addEventListener("scroll",function(){ if(R0.classList.contains("m-open"))mSize(); },{passive:true});
 /* Dark nav on light pages, gray nav (Figma 1100:6919) on dark pages, set by the page */
 R0.classList.toggle("nav-light", !!OPTS.light);
+HOST.tlncSetStart=function(light){ OPTS.light=!!light; if(NAV)NAV.switchY=undefined; R0.classList.toggle("nav-light",!!light); HOST.setAttribute("data-theme",light?"on-dark":"on-light"); if(NAV&&NAV.start!==undefined)navTick(); };
 /* The phone menu is always dark: the pill switches to its dark look while the phone menu is open */
 function pillDark(){ R0.classList.toggle("pill-dark",R0.classList.contains("m-open")&&window.innerWidth<810); }
 new MutationObserver(pillDark).observe(R0,{attributes:true,attributeFilter:["class"]});
@@ -3814,7 +3816,7 @@ function navMeasure(){
 /* Theme under the band: the first painted background under the middle of the band decides (same test as the platform solutions fixed nav),
    falling back to the nearest data-theme. Sampled at the middle, since full width bands stop at the 1400 frame on wide screens. */
 function themeAt(y){var els=document.elementsFromPoint(window.innerWidth/2,y);for(var i=0;i<els.length;i++){var el=els[i];if(el===HOST||HOST.contains(el)||el.closest(".ps-bar"))continue;
-  var sec=el;while(sec&&sec!==document.documentElement){var bg=getComputedStyle(sec).backgroundColor;if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){var m=bg.match(/[\d.]+/g);if(m.length<4||+m[3]>0.5)return (+m[0]+ +m[1]+ +m[2])/3<90?"dark":"light";}sec=sec.parentElement;}
+  var sec=el;while(sec&&sec!==document.documentElement){var bg=getComputedStyle(sec).backgroundColor;if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){var m=bg.match(/[\d.]+/g);if(m.length<4||+m[3]>0.5)return (.2126*m[0]+.7152*m[1]+.0722*m[2])<90?"dark":"light"; /* perceived brightness, so Azure counts as dark */}sec=sec.parentElement;}
   var t=el.closest("[data-theme]");return t&&t.getAttribute("data-theme")==="on-dark"?"dark":"light";}return "light";}
 function clipGrids(bottom,lead){
   [].forEach.call(document.querySelectorAll(".tl-exposed-grid"),function(g){
@@ -3823,9 +3825,19 @@ function clipGrids(bottom,lead){
     if(g.style.clipPath!==v)g.style.clipPath=v;
   });
 }
+/* Gray nav start (2026-12-21): a page that starts with the gray nav (dark header) keeps it only while the dark header is under it.
+   It switches to the dark nav once, when the first light section reaches the band, together with the fog, and stays dark further down
+   the page, even over later dark sections, so it never flickers. Scrolling back above that point brings the gray nav back. */
+function navColor(stuck){
+  if(!OPTS.light)return;
+  var y=window.scrollY; if(y<=0)NAV.switchY=undefined; /* back at the top (also after a page switch): start over */
+  if(stuck&&(NAV.switchY===undefined||y<NAV.switchY)&&themeAt(barH()+NAV.GAP*2+NAV.h+2)==="light")NAV.switchY=y;
+  var light=NAV.switchY===undefined||y<NAV.switchY;
+  if(R0.classList.contains("nav-light")!==light){R0.classList.toggle("nav-light",light);HOST.setAttribute("data-theme",light?"on-dark":"on-light");}
+}
 function navTick(){
   var top=barH()+NAV.GAP, stuck=window.scrollY+top>=NAV.start, bottom=barH()+NAV.GAP*2+NAV.h;
-  NAV.root.classList.toggle("is-stuck",stuck);
+  NAV.root.classList.toggle("is-stuck",stuck); navColor(stuck);
   var y=window.scrollY, dy=NAV.lastY-y; NAV.lastY=y; var lead=dy>0?Math.min(dy*2+4,200):0;
   if(stuck){
     wrap.style.top=top+"px"; wrap.style.left=NAV.left+"px"; wrap.style.width=NAV.width+"px"; NAV.band.style.height=NAV.bandH+"px";

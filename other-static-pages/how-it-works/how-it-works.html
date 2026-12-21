@@ -1518,8 +1518,7 @@ body{background:var(--surface-1);color:var(--text-1);font-family:var(--font-body
 @media (prefers-reduced-motion:reduce){.hw-sk:hover .hw-tile{transform:none}}
 
 /* How Textline works: centred title, wide animation slot, button under it */
-.hw-anim .tl-layout__header{margin-left:auto;margin-right:auto;text-align:center}
-.hw-anim__body{display:flex;flex-direction:column;align-items:center;gap:var(--space-2xl);width:100%;max-width:1000px;margin:0 auto}
+.hw-anim__body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2xl);width:100%;max-width:1000px;margin:0 auto}
 .hw-anim__body img{display:block;width:100%;height:auto}
 
 /* Reply from anywhere */
@@ -1590,7 +1589,10 @@ body{background:var(--surface-1);color:var(--text-1);font-family:var(--font-body
 .hw-nums.is-in .hw-nums__n::after{opacity:1;transition-delay:calc(var(--i) * 180ms + 300ms)}
 .hw-nums__l{color:var(--text-2)}
 .hw-nums__t{transition:color 200ms ease}
-.hw-nums__link:hover .hw-nums__t{color:var(--text-accent)}
+/* Numbers behave like the HIPAA page steps (Security, 02 HIPAA): 8% gray at rest, the blue texture fades in on hover (.35s),
+   the step title stays black. No fill on scroll in. (Jayla, 2026-12-21) */
+.hw-nums.is-in .hw-nums__link .hw-nums__n::after{opacity:0;transition:opacity .35s ease;transition-delay:0s}
+.hw-nums.is-in .hw-nums__link:hover .hw-nums__n::after,.hw-nums.is-in .hw-nums__link:focus-visible .hw-nums__n::after{opacity:1}
 .hw-anim__body{max-width:none}
 @media (max-width:1199px){.hw-nums{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hw-nums__item:nth-child(3n)::before{display:none}}
@@ -1608,11 +1610,13 @@ body{background:var(--surface-1);color:var(--text-1);font-family:var(--font-body
 .hw-accent{color:var(--primary-100)}
 .hw-badge__t{display:block;transform:translateY(.5px)}
 /* ===== Round 4 (Jayla, 2026-12-04) ===== */
-/* Icon lists (Register, Optimize) and the Engage items: on hover the tile keeps its colour and only the icon scales up */
-.pr-split__item:hover .pr-split__tile,.hw-sk:hover .hw-tile{background:var(--dark-8);color:var(--dark-100);transform:none}
-.pr-split__item:hover .pr-split__tile .tl-icon,.hw-sk:hover .hw-tile .tl-icon{color:var(--dark-100)}
-.pr-split__tile .tl-icon,.hw-tile .tl-icon{transition:transform 200ms cubic-bezier(.22,1,.36,1)}
-.pr-split__item:hover .pr-split__tile .tl-icon,.hw-sk:hover .hw-tile .tl-icon{transform:scale(1.2)}
+/* Icon lists (Register, Optimize) and the Engage items: on hover the tile turns light blue, the icon turns blue and scales up a little
+   (BUILD-NOTES 23, replaces the Round 4 "tile keeps its colour" rule, Jayla 2026-12-21) */
+.pr-split__tile,.hw-tile{transition:background-color 200ms ease,color 200ms ease}
+.pr-split__item:hover .pr-split__tile,.hw-sk:hover .hw-tile{background:var(--primary-12);color:var(--primary-100);transform:none}
+.pr-split__item:hover .pr-split__tile .tl-icon,.hw-sk:hover .hw-tile .tl-icon{color:var(--primary-100)}
+.pr-split__tile .tl-icon,.hw-tile .tl-icon{transition:transform 200ms cubic-bezier(.22,1,.36,1),color 200ms ease}
+.pr-split__item:hover .pr-split__tile .tl-icon,.hw-sk:hover .hw-tile .tl-icon{transform:scale(1.15)}
 @media (prefers-reduced-motion:reduce){.pr-split__item:hover .pr-split__tile .tl-icon,.hw-sk:hover .hw-tile .tl-icon{transform:none}}
 
 /* Want to see Textline in action: the live shader fills the band; the bar sits on it */
@@ -1642,6 +1646,13 @@ body{background:var(--surface-1);color:var(--text-1);font-family:var(--font-body
   border-image:linear-gradient(to bottom,var(--light-100) 50%,var(--panel-default) 50%) fill 0 / 0 / 0 100vmax!important}
 /* Lighter grey sections run to the browser edges: the section box stops at 1400, so the fill is drawn out past it (same method as the CTA bars) */
 .hw-sec--lite{border-image:linear-gradient(var(--panel-default),var(--panel-default)) fill 0 / 0 / 0 100vmax}
+/* Double shader span: the shader fills Reply from anywhere and the closing CTA; both sections are see-through on top of it */
+.hw-span{position:relative;isolation:isolate;width:100%;background:var(--dark-100)}
+.ps-page.hw-page>.hw-span{display:block;width:100%} /* beats the bundle's .ps-page > div {display:flex} (BUILD-NOTES 2) */
+.hw-span>textline-shader{position:absolute;inset:0;z-index:0;display:block}
+.hw-span>[data-fig],.hw-span>.sa-close{position:relative;z-index:1}
+.hw-span .hw-reply.tl-referrals{background:transparent}
+.hw-span .sa-close--span{overflow:visible}
 </style>
 </head>
 <body>
@@ -2078,6 +2089,7 @@ function Nav(p){
     function go(){ if (window.TextlineNav && ref.current) window.TextlineNav.mount(ref.current, {page: window.TL_NAV_PAGE || "", light: color === "light"}); }
     if (window.TextlineNav) go(); else window.addEventListener("load", go);
   }, []);
+  window.React.useEffect(function(){ if (ref.current && ref.current.tlncSetStart) ref.current.tlncSetStart(color === "light"); }, [color]);
   return h("div", {className: cx("tlnc-host", p.className), ref: ref, "data-theme": color === "light" ? "on-dark" : "on-light"});
 }
 EXPORTS.Nav = Nav;
@@ -4672,7 +4684,7 @@ function go(u) { return function () { window.location.href = u; }; }
 function A(href, t) { return h("a", { href: href }, t); }
 
 /* live shader, same as Pricing */
-var SHADER_SRC = "https://cdn.jsdelivr.net/gh/jayla-png/textline-shader@1.0.0/textline-shader.min.js";
+var SHADER_SRC = "https://cdn.jsdelivr.net/gh/jayla-png/textline-shader@1.1.0/textline-shader.min.js"; /* 1.1.0 for the double shader, one version per page */
 function LiveShader(p) {
   var ref = R.useRef(null);
   R.useEffect(function () {
@@ -4693,12 +4705,43 @@ function LiveShader(p) {
 function Ph(p) { return h("div", { className: "fp-ph", style: { aspectRatio: p.ratio || "4 / 3" } }, h("span", { className: "fp-ph__label" }, p.label || "Image to come")); }
 
 /* ---------- Closing CTA on the blue live shader (CTA Closing 140:150), same as Pricing ---------- */
+/* Alex's double shader (textline-ripple-span-v1.1, variant C), same as the industry pages: Reply from anywhere (dark) and the
+   closing CTA (azure) share one shader. The ripple starts on the seam, dark above, azure below, 40px blend. (Jayla, 2026-12-21) */
+function ShaderSpan(p) {
+  var ref = R.useRef(null);
+  R.useEffect(function () {
+    var span = ref.current, ro = null, gone = false;
+    customElements.whenDefined("textline-shader").then(function () {
+      if (gone || !span) return;
+      var bg = span.querySelector("textline-shader"), end = span.querySelector("[data-shader-seam]");
+      if (!bg || !end) return;
+      var seam = function () {
+        var H = span.offsetHeight;
+        if (!H || !bg.shader) return;
+        var s = end.offsetHeight / H;
+        bg.shader.set({
+          ripple: { strength: 1.2, centre: [0.5, s] },
+          layout: { zoom: 0.85, base: s - 170 / H },
+          mirror: { enabled: false },
+          split: { enabled: true, at: s + 40 / H, soft: 40 / H, top: { color: "#151515", amount: 0.5 }, bottom: { color: "#151515", amount: 0 } }
+        });
+      };
+      seam();
+      ro = new ResizeObserver(seam); ro.observe(span);
+      var tries = 0; (function wait() { if (bg.shader) seam(); else if (tries++ < 50) setTimeout(wait, 100); })();
+    });
+    return function () { gone = true; if (ro) ro.disconnect(); };
+  }, []);
+  return h("div", { className: "hw-span", "data-shader-span": "", ref: ref },
+    h("textline-shader", { tone: "azure", "aria-hidden": "true" }),
+    p.children);
+}
 function Closing(p) {
   var support = p.support === undefined
     ? [p.supportLead || "Questions? Text us: ", h("a", { key: "ph", href: "sms:+14158494349?&body=Hey%20Textline!" }, "+1 415-849-4349"), " or contact us ", h("a", { key: "c", href: CONTACT }, "here"), "."]
     : p.support;
-  return h("div", { className: "sa-close", "data-fig": "Closing CTA, CTA Closing 140:150 on the live shader" },
-    h(LiveShader, null),
+  return h("div", { className: "sa-close" + (p.span ? " sa-close--span" : ""), "data-fig": "Closing CTA, CTA Closing 140:150 on the live shader", "data-shader-seam": p.span ? "" : undefined },
+    p.span ? null : h(LiveShader, null),
     h(D.CTAClosing, { eyebrow: "", title: p.title, titleAs: "h3", body: p.body, note: p.note || "", image: null,
       action: { label: p.label, type: "white", onClick: p.onClick || go(SIGNUP) }, support: support }));
 }
@@ -4925,7 +4968,7 @@ function HowItWorksPage() {
       body: Body(h(R.Fragment, null, "Textline’s SMS platform was designed with teams in mind. Our ", A(TL + "/features/team-management", "versatile collaboration features"), " to help teams win.")) },
       h(FeatureTabs, { items: COLLABORATE })),
     h("div", { "data-fig": "09 CTA, Section / CTA Bar, white" },
-      h(D.CTABar, { color: "white", above: "light", below: "light", className: "hw-cta-hug hw-cta-lite-below", title: "Ready to start texting?", body: "", action: { label: "Create a Free Account", onClick: go(SIGNUP_TRY) } })),
+      h(D.CTABar, { color: "green", above: "light", below: "light", className: "hw-cta-lite-below", title: "Ready to start texting?", body: "", action: { label: "Create a Free Account", onClick: go(SIGNUP_TRY) } })),
     h(StepSec, { id: "optimize", lite: true, n: "6", label: "Optimize", fig: "10 Step 6 Optimize, Section / Layout, graphic left then graphic right (Figma layout)", title: "Drive better results",
       body: Body("We know metrics matter. Textline has the tools your business needs to track performance and optimize processes.") },
       h("div", { className: "hw-rows" },
@@ -4937,16 +4980,17 @@ function HowItWorksPage() {
             h("p", { className: "body-l hw-wf__b" }, "Enhance your SMS workflows by automating processes and messages."),
             h(IconList, { items: WORKFLOW, titleClass: "heading-xs" }))))),
     h("div", { "data-fig": "11 How Textline works, Section / Layout, six step numbers that appear in order" },
-      h(D.SectionLayout, { color: "light", className: "hw-anim", header: { title: "How Textline works", align: "center" } },
+      h(D.SectionLayout, { color: "light", className: "hw-anim", header: { title: "How Textline works", align: "left" } },
         h("div", { className: "hw-anim__body" },
           h(Numbers, { items: NUMS }),
           h("div", { className: "hw-anim__btn" }, h(D.Button, { type: "outline-dark", label: "Create a Free Account", onClick: go(SIGNUP) }))))),
+    h(ShaderSpan, null,
     h("div", { "data-fig": "12 Reply from anywhere, Section / Referrals dark=true 893:5443, photo right" },
       h(D.Referrals, { dark: true, eyebrow: "", className: "hw-reply", title: "Reply from anywhere",
         body: "Manage text conversations from multiple devices, including desktops, laptops, tablets, and mobile phones. Stay safely connected and respond from anywhere whether you’re in the office or in the field.",
         action: h(D.Button, { type: "white", label: "Learn more", onClick: go(TL + "/features/mobile-apps") }),
         image: IMG.reply, imageAlt: "A woman smiling at her phone outside an office building" })),
-    h(Closing, { title: "Enhance business communication with Textline", body: "Create a free account today. No credit card required.", label: "Create a Free Account" }),
+    h(Closing, { span: true, title: "Enhance business communication with Textline", body: "Create a free account today. No credit card required.", label: "Create a Free Account" })),
     h(Footer, null));
 }
 
@@ -5213,6 +5257,7 @@ _win.addEventListener("resize",function(){ if(window.innerWidth>=1200&&R0.classL
 _win.addEventListener("scroll",function(){ if(R0.classList.contains("m-open"))mSize(); },{passive:true});
 /* Dark nav on light pages, gray nav (Figma 1100:6919) on dark pages, set by the page */
 R0.classList.toggle("nav-light", !!OPTS.light);
+HOST.tlncSetStart=function(light){ OPTS.light=!!light; if(NAV)NAV.switchY=undefined; R0.classList.toggle("nav-light",!!light); HOST.setAttribute("data-theme",light?"on-dark":"on-light"); if(NAV&&NAV.start!==undefined)navTick(); };
 /* The phone menu is always dark: the pill switches to its dark look while the phone menu is open */
 function pillDark(){ R0.classList.toggle("pill-dark",R0.classList.contains("m-open")&&window.innerWidth<810); }
 new MutationObserver(pillDark).observe(R0,{attributes:true,attributeFilter:["class"]});
@@ -5237,7 +5282,7 @@ function navMeasure(){
 /* Theme under the band: the first painted background under the middle of the band decides (same test as the platform solutions fixed nav),
    falling back to the nearest data-theme. Sampled at the middle, since full width bands stop at the 1400 frame on wide screens. */
 function themeAt(y){var els=document.elementsFromPoint(window.innerWidth/2,y);for(var i=0;i<els.length;i++){var el=els[i];if(el===HOST||HOST.contains(el)||el.closest(".ps-bar"))continue;
-  var sec=el;while(sec&&sec!==document.documentElement){var bg=getComputedStyle(sec).backgroundColor;if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){var m=bg.match(/[\d.]+/g);if(m.length<4||+m[3]>0.5)return (+m[0]+ +m[1]+ +m[2])/3<90?"dark":"light";}sec=sec.parentElement;}
+  var sec=el;while(sec&&sec!==document.documentElement){var bg=getComputedStyle(sec).backgroundColor;if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){var m=bg.match(/[\d.]+/g);if(m.length<4||+m[3]>0.5)return (.2126*m[0]+.7152*m[1]+.0722*m[2])<90?"dark":"light"; /* perceived brightness, so Azure counts as dark */}sec=sec.parentElement;}
   var t=el.closest("[data-theme]");return t&&t.getAttribute("data-theme")==="on-dark"?"dark":"light";}return "light";}
 function clipGrids(bottom,lead){
   [].forEach.call(document.querySelectorAll(".tl-exposed-grid"),function(g){
@@ -5246,9 +5291,19 @@ function clipGrids(bottom,lead){
     if(g.style.clipPath!==v)g.style.clipPath=v;
   });
 }
+/* Gray nav start (2026-12-21): a page that starts with the gray nav (dark header) keeps it only while the dark header is under it.
+   It switches to the dark nav once, when the first light section reaches the band, together with the fog, and stays dark further down
+   the page, even over later dark sections, so it never flickers. Scrolling back above that point brings the gray nav back. */
+function navColor(stuck){
+  if(!OPTS.light)return;
+  var y=window.scrollY; if(y<=0)NAV.switchY=undefined; /* back at the top (also after a page switch): start over */
+  if(stuck&&(NAV.switchY===undefined||y<NAV.switchY)&&themeAt(barH()+NAV.GAP*2+NAV.h+2)==="light")NAV.switchY=y;
+  var light=NAV.switchY===undefined||y<NAV.switchY;
+  if(R0.classList.contains("nav-light")!==light){R0.classList.toggle("nav-light",light);HOST.setAttribute("data-theme",light?"on-dark":"on-light");}
+}
 function navTick(){
   var top=barH()+NAV.GAP, stuck=window.scrollY+top>=NAV.start, bottom=barH()+NAV.GAP*2+NAV.h;
-  NAV.root.classList.toggle("is-stuck",stuck);
+  NAV.root.classList.toggle("is-stuck",stuck); navColor(stuck);
   var y=window.scrollY, dy=NAV.lastY-y; NAV.lastY=y; var lead=dy>0?Math.min(dy*2+4,200):0;
   if(stuck){
     wrap.style.top=top+"px"; wrap.style.left=NAV.left+"px"; wrap.style.width=NAV.width+"px"; NAV.band.style.height=NAV.bandH+"px";
@@ -5271,4 +5326,6 @@ ROOT._remeasure=navMeasure;
 /* The fixed nav lives inside the hero. Heroes that make their own layer (isolation or z-index) are lifted above the rest of the page so cards never scroll over the nav or its menus. */
 .sa-hero,.pr-hero,.ix-wrap .ix-top,.bl-top__nav,.tl-hero__nav{z-index:60}
 </style>
+<!-- Shader 1.1.0, one version per page (Alex, textline-ripple-span-v1.1). LiveShader imports the same URL, so it loads once. -->
+<script type="module" src="https://cdn.jsdelivr.net/gh/jayla-png/textline-shader@1.1.0/textline-shader.min.js"></script>
 </body></html>
