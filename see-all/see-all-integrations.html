@@ -4621,4 +4621,22 @@ ROOT._remeasure=navMeasure;
 /* The fixed nav lives inside the hero. Heroes that make their own layer (isolation or z-index) are lifted above the rest of the page so cards never scroll over the nav or its menus. */
 .sa-hero,.pr-hero,.ix-wrap .ix-top,.bl-top__nav,.tl-hero__nav{z-index:60}
 </style>
+<script id="tl-nav-switch">
+/* Fixed nav colour follows the band under it, same as the integration pages: gray nav while it sits over the dark header,
+   dark nav once its middle passes the bottom of the header. */
+(function(){
+  var raf=0;
+  function tick(){ raf=0;
+    var host=document.querySelector(".tlnc-host"), top=document.querySelector(".ix-top");
+    var root=host&&host.shadowRoot&&host.shadowRoot.querySelector(".tlnc");
+    if(!root||!top) return;
+    var bar=document.querySelector(".ps-bar"), barH=bar?bar.getBoundingClientRect().height:0;
+    var light=top.getBoundingClientRect().bottom>barH+16+30;
+    root.classList.toggle("nav-light",light); host.setAttribute("data-theme",light?"on-dark":"on-light");
+  }
+  function on(){ if(!raf) raf=requestAnimationFrame(tick); }
+  window.addEventListener("scroll",on,{passive:true}); window.addEventListener("resize",on);
+  var t=setInterval(tick,400); setTimeout(function(){clearInterval(t);},4000);
+})();
+</script>
 </body></html>

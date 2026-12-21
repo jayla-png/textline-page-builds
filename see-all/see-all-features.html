@@ -3264,7 +3264,7 @@ EXPORTS.Examples = Examples;
 .bi-inlinecta + .bi-row:not(.bi-row--band){padding-top:var(--space-4xl)}
 
 /* ---- card grid: 3 / 2 / 1 ---------------------------------------------- */
-.sa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-l)}
+.sa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--space-l)} /* every card matches the tallest card in the grid, all rows */
 
 /* ---- Feature / Card, hover per Figma 1862:127809 -----------------------
    The bundle FeatureCard (246:39093) hovers by filling the card Panel/Hover,
@@ -3346,7 +3346,7 @@ a.sa-fcard:focus-visible{outline:none;box-shadow:var(--elevation-panel),var(--fo
   .bi-row--band .bi-row__inner{padding:0 var(--layout-gutter)}
   .sa-hero__content{padding:var(--space-l) var(--layout-gutter) var(--space-4xl)}
   .sa-hero .tl-sh__title{font-size:28px}
-  .sa-grid{grid-template-columns:minmax(0,1fr)}
+  .sa-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto} /* phones: one column, cards keep their own height */
 }
 @media (prefers-reduced-motion:reduce){
   .sa-fcard__stack,.sa-fcard .tl-featurecard__tile,.sa-fcard__link{transition:none}
@@ -3410,7 +3410,7 @@ var SECTIONS = [
       ["Mobile apps", "Access Textline from your computer or your cell phone with our mobile application.", "device", "/features/mobile-apps"],
       ["SMS API", "With Textline’s API, you can connect your existing tools and platforms. Use it to customize how Textline works with other software in your business.", "apps", "/features/api"],
       /* LIVE ISSUE: the live href ends in a stray apostrophe. Kept as live, flagged. */
-      ["Webhooks", "Build customizable text and workflow automation. Webhooks are HTTP callbacks that fire when an event occurs and push data to your chosen location.", "webhook", "https://help.textline.com/en/articles/6660340-webhooks'"],
+      ["Webhooks", "Build customizable text and workflow automation. Webhooks are HTTP callbacks that fire when an event occurs and push data to your chosen location.", "webhook", "https://help.textline.com/en/articles/6660340-webhooks"],
       ["Integrations", "Add business texting to your workflow seamlessly. Textline integrates with a lot of software you know and love.", "plug", "https://www.textline.com/integrations"]
     ] },
   { title: "Measure performance",

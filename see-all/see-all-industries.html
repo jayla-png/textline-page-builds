@@ -3263,7 +3263,7 @@ EXPORTS.Examples = Examples;
 .bi-inlinecta + .bi-row:not(.bi-row--band){padding-top:var(--space-4xl)}
 
 /* ---- card grid: 3 / 2 / 1 ---------------------------------------------- */
-.sa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-l)}
+.sa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--space-l)} /* every card matches the tallest card in the grid, all rows */
 
 /* ---- Feature / Card, hover per Figma 1862:127809 -----------------------
    The bundle FeatureCard (246:39093) hovers by filling the card Panel/Hover,
@@ -3345,7 +3345,7 @@ a.sa-fcard:focus-visible{outline:none;box-shadow:var(--elevation-panel),var(--fo
   .bi-row--band .bi-row__inner{padding:0 var(--layout-gutter)}
   .sa-hero__content{padding:var(--space-l) var(--layout-gutter) var(--space-4xl)}
   .sa-hero .tl-sh__title{font-size:28px}
-  .sa-grid{grid-template-columns:minmax(0,1fr)}
+  .sa-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto} /* phones: one column, cards keep their own height */
 }
 @media (prefers-reduced-motion:reduce){
   .sa-fcard__stack,.sa-fcard .tl-featurecard__tile,.sa-fcard__link{transition:none}
@@ -3378,7 +3378,7 @@ var GROUP_1 = [
   ["Construction", "Communicate with field workers via SMS. Use it to share jobsite notifications, request status updates, send material delivery notes, alert during emergencies, and more.", "work", "/industries/construction"],
   ["Franchises", "Make communication easier for your franchise locations. Add any number of phone numbers to a single account, but still manage them all from one inbox. You can keep each location’s messaging separate while maintaining oversight.", "map", "/industries/franchises"],
   ["Property management", "Use text messaging to improve communication with current and prospective tenants. Reach out about lease renewals, schedule property tours, share rent reminders, or send community announcements.", "home", "/industries/property-management"],
-  ["Information technology", "Send fast, secure alerts, update support tickets in real time, and streamline internal coordination with SMS. Texting helps IT teams stay aligned, keep customers informed, and resolve issues without delay.", "computer", "/industries/informational-technology"],
+  ["Information technology", "Send fast, secure alerts, update support tickets in real time, and streamline internal coordination with SMS. Texting helps IT teams stay aligned, keep customers informed, and resolve issues without delay.", "computer", "/industries/information-technology"],
   ["Restaurants", "Get packed dining rooms, improve reservation management, streamline to-go orders, and more with SMS.", "restaurant", "/industries/restaurants"],
   ["Recruiting", "Enhance communication throughout recruitment to wow applicants and hire the best candidates.", "person-1", "/industries/recruiting"],
   ["Dispatch and logistics", "Communicate and coordinate effectively with drivers on the go and customers craving updates.", "delivery", "/industries/dispatch-and-logistics"],
@@ -3389,7 +3389,7 @@ var GROUP_1 = [
   ["Insurance", "Text to keep in touch with customers, provide quotes, answer questions, or send payment reminders. You’ll reap the benefits of texting’s high open and response rates.", "secure", "/industries/insurance"],
   ["Real estate", "Sell more properties, easily schedule showings, or quickly follow up with leads using an SMS platform.", "price-tag", "/industries/real-estate"],
   ["Retail", "Acquire more customers, foster loyalty, and stay ahead of competitors by reaching out on a preferred communication channel.", "basket", "/industries/retail"],
-  ["Churches", "Keep your congregation informed about events, service times, and prayer requests via an SMS solution.", "church", "http://www.textline.com/industries/church-texting-service"],
+  ["Churches", "Keep your congregation informed about events, service times, and prayer requests via an SMS solution.", "church", "https://www.textline.com/industries/church-texting-service"],
   ["Marketing agencies", "Garner better results for your agency and clients with SMS. Grow and scale with prompt communication and workflow efficiencies.", "announce", "/industries/marketing-agencies"]
 ];
 /* Three cards on live are hidden and not built here: SaaS (duplicate), Doctors, Hospitality. */
