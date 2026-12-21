@@ -3396,6 +3396,7 @@ window.IntegWall = IntegrationsWall;
    disappears on this background, so this page uses the Figma value. */
 .ix-wrap .ix-top>.tl-exposed-grid{z-index:1;--tl-eg-darker:#000;--tl-eg-lighter:var(--white-4)}
 .ix-top>[data-fig]{position:relative;z-index:2}
+.ix-top>[data-fig="Nav"]{z-index:20} /* nav and its menus sit above the hero tiles */
 .ix-top>[data-fig="01 Integrations header"]{flex:1 1 auto;display:flex;align-items:center}
 /* ---- hero key wall, 2026-10-27 (Alex): the DS Integrations stage has fixed
    row heights with stretching columns, so its keys went wide in a tall hero.
@@ -4616,4 +4617,8 @@ ROOT._remeasure=navMeasure;
 })();
 </script>
 <!-- ===== /Textline top nav ===== -->
+<style id="tl-nav-stack">
+/* The fixed nav lives inside the hero. Heroes that make their own layer (isolation or z-index) are lifted above the rest of the page so cards never scroll over the nav or its menus. */
+.sa-hero,.pr-hero,.ix-wrap .ix-top,.bl-top__nav,.tl-hero__nav{z-index:60}
+</style>
 </body></html>
